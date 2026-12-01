@@ -113,6 +113,36 @@
 	color-scheme: dark;
 }
 
+/* Switching the theme reveals the new scheme in a circle growing from the theme button */
+@media (prefers-reduced-motion: no-preference) {
+	:active-view-transition-type(theme)::view-transition-old(root),
+	:active-view-transition-type(theme)::view-transition-new(root) {
+		animation: none;
+		mix-blend-mode: normal;
+	}
+
+	:active-view-transition-type(theme)::view-transition-new(root) {
+		animation: theme-reveal 500ms ease-out;
+	}
+}
+
+/* Colours under the reveal change at once instead of fading */
+:active-view-transition-type(theme) *,
+:active-view-transition-type(theme) *::before,
+:active-view-transition-type(theme) *::after {
+	transition: none !important;
+}
+
+@keyframes theme-reveal {
+	from {
+		clip-path: circle(0 at var(--theme-reveal-origin));
+	}
+
+	to {
+		clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin));
+	}
+}
+
 :target {
 	scroll-margin-top: var(--header-height);
 }

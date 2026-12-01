@@ -1186,8 +1186,9 @@ a {
 		gap: 1rem;
 		padding-right: 12px;
 
+		/* One cell of the background grid */
 		.site-lockup {
-			width: 60px;
+			width: 64px;
 		}
 
 		.site-brand-name {

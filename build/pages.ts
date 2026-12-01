@@ -19,6 +19,8 @@ export interface PageRoute<Props extends object = object> {
 	props: Props;
 	/** Leaves the page out of the sitemap. */
 	noindex?: boolean;
+	/** ISO date the page content last changed, the sitemap `lastmod`. */
+	lastModified?: string;
 }
 
 /** What a module in `src/pages` exports. */
@@ -88,7 +90,13 @@ function renderSitemap(routes: ResolvedRoute[]) {
 		}
 
 		const path = route.path.replace(/(^|\/)index\.html$/, '$1');
-		xml += `\t<url><loc>${SITE_URL}${path}</loc></url>\n`;
+		xml += `\t<url><loc>${SITE_URL}${path}</loc>`;
+
+		if (route.lastModified) {
+			xml += `<lastmod>${route.lastModified}</lastmod>`;
+		}
+
+		xml += '</url>\n';
 	}
 
 	xml += '</urlset>\n';

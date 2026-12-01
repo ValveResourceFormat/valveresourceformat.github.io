@@ -96,5 +96,6 @@ export function routes(data: GitHubContent): PageRoute<ReleasePageProps>[] {
 	return data.releases.map((release) => ({
 		path: `release/${release.tag}/index.html`,
 		props: { release, releases: data.releases },
+		lastModified: release.publishedAt,
 	}));
 }

@@ -13,6 +13,11 @@
 	/* Accent for text on a tint of the accent */
 	--color-accent-strong: light-dark(#1553b8, #63a1ff);
 	--color-on-accent: light-dark(#fff, #000);
+	/* Site logo colours, read by the s2v-logo symbol */
+	--logo-disc: light-dark(#edf3fc, #242a40);
+	--logo-ring: light-dark(#32384d, #385283);
+	--logo-letter: light-dark(#32384d, #edf3fc);
+	--logo-digit: light-dark(#32384d, #242a40);
 	--color-bg: light-dark(#f8f9fb, hsl(216 40% 8%));
 	--color-bg-alt: light-dark(#eceef3, hsl(216 40% 6%));
 	--color-bg-raised: light-dark(#fff, hsl(216 50% 10%));

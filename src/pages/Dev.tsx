@@ -1,3 +1,4 @@
+import type { GitHubContent } from '../../build/github-content.ts';
 import type { PageRoute } from '../../build/pages.ts';
 import { REPO_URL, SITE_URL } from '../../build/site.ts';
 import { BackgroundPattern } from '../components/BackgroundPattern.tsx';
@@ -13,7 +14,12 @@ const PAGE_URL = `${SITE_URL}dev/`;
 const LOGO_URL = `${SITE_URL}static/logo.png`;
 const BUILD_HISTORY_URL = `${REPO_URL}/actions/workflows/build.yml?query=branch%3Amaster`;
 
-export default function Dev() {
+interface DevProps {
+	/** Tag of the latest release. */
+	version: string;
+}
+
+export default function Dev({ version }: DevProps) {
 	return (
 		<Document
 			title={TITLE}
@@ -38,7 +44,7 @@ export default function Dev() {
 			}
 		>
 			<Sprite />
-			<SiteHeader />
+			<SiteHeader version={version} />
 			<BackgroundPattern />
 			<div className="border-v"></div>
 			<main>
@@ -94,6 +100,6 @@ export default function Dev() {
 	);
 }
 
-export function routes(): PageRoute[] {
-	return [{ path: 'dev/index.html', props: {} }];
+export function routes(data: GitHubContent): PageRoute<DevProps>[] {
+	return [{ path: 'dev/index.html', props: { version: data.version } }];
 }

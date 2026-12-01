@@ -12,6 +12,8 @@ const ENGLISH_LABELS = {
 type SiteHeaderLabels = typeof ENGLISH_LABELS;
 
 interface SiteHeaderProps {
+	/** Tag of the latest release, which the Releases link opens. */
+	version: string;
 	/** Marks the Releases link as the current page. */
 	releasesCurrent?: boolean;
 	/** Shows the Download button that links to the home page. */
@@ -21,6 +23,7 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({
+	version,
 	releasesCurrent = false,
 	showDownload = false,
 	labels = ENGLISH_LABELS,
@@ -36,7 +39,10 @@ export function SiteHeader({
 				</a>
 			</div>
 			<nav className="site-links" aria-label={labels.sites}>
-				<a href="/release/" aria-current={releasesCurrent ? 'page' : undefined}>
+				<a
+					href={`/release/${version}/`}
+					aria-current={releasesCurrent ? 'page' : undefined}
+				>
 					{labels.releases}
 				</a>
 				<a href={`${SITE_URL}ValveResourceFormat/`}>{labels.docs}</a>

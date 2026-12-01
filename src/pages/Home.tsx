@@ -193,7 +193,7 @@ export default function Home({
 			}
 		>
 			<Sprite />
-			<SiteHeader />
+			<SiteHeader version={version} />
 			<BackgroundPattern />
 			<Hero
 				version={version}

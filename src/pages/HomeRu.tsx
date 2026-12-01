@@ -50,7 +50,7 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 			}
 		>
 			<Sprite />
-			<SiteHeader labels={HEADER_LABELS} />
+			<SiteHeader version={version} labels={HEADER_LABELS} />
 			<BackgroundPattern />
 			<main className="hero">
 				<div className="hero-left">

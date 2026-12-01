@@ -63,7 +63,7 @@ export default function ReleasePage({ release, releases }: ReleasePageProps) {
 		>
 			<BackgroundPattern />
 			<Sprite />
-			<SiteHeader releasesCurrent showDownload />
+			<SiteHeader version={releases[0].tag} releasesCurrent showDownload />
 			<div className="release-layout">
 				<aside className="release-sidebar">
 					<ReleaseTimeline releases={releases} currentTag={release.tag} />

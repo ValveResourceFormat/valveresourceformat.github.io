@@ -83,7 +83,7 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 						data-version={version}
 						hidden
 					>
-						Новая версия выпущена с момента вашего последнего визита
+						С вашего последнего визита вышла версия {version}
 					</a>
 					<div className="supported">
 						<span>Поддерживает все игры на Source 2</span>

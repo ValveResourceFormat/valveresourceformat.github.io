@@ -80,7 +80,7 @@ export default function HomeZhHans({ version, downloadUrl }: HomeZhHansProps) {
 						data-version={version}
 						hidden
 					>
-						自您上次访问以来已发布新版本
+						自您上次访问以来已发布新版本 v{version}
 					</a>
 					<div className="supported">
 						<span>支持所有 Source 2 游戏</span>

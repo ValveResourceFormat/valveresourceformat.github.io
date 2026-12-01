@@ -54,7 +54,7 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 					data-version={version}
 					hidden
 				>
-					New version released since your last visit — view changelog
+					v{version} released since your last visit — view changelog
 				</a>
 				<div className="supported">
 					<span>Supports all Source 2 games</span>

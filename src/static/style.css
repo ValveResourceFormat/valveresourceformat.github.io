@@ -1138,35 +1138,30 @@ a {
 	}
 
 	.site-download {
+		position: relative;
+		margin-left: 13px;
 		padding: 7px 1.1rem;
 		border-radius: var(--radius);
 		background: color-mix(in srgb, var(--color-accent) 15%, transparent);
 		color: var(--color-accent-strong);
 		font-weight: 700;
 
+		/* Short divider between the icons and the Download button */
+		&::before {
+			content: "";
+			position: absolute;
+			top: calc(50% - 12px);
+			left: -17px;
+			width: 1px;
+			height: 24px;
+			background: var(--color-border);
+		}
+
 		&:hover,
 		&:focus {
 			color: var(--color-accent-strong);
 			text-decoration: underline;
 			background: color-mix(in srgb, var(--color-accent) 25%, transparent);
-		}
-	}
-
-	/* Short divider between the icons and the Download button */
-	@media (min-width: 1101px) {
-		.site-download {
-			position: relative;
-			margin-left: 13px;
-
-			&::before {
-				content: "";
-				position: absolute;
-				top: calc(50% - 12px);
-				left: -17px;
-				width: 1px;
-				height: 24px;
-				background: var(--color-border);
-			}
 		}
 	}
 

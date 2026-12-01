@@ -1,130 +1,97 @@
 @import "./style.css";
 
-/* Pages of different lengths keep the same width whether or not they scroll */
-html {
-	scrollbar-gutter: stable;
-}
-
-/* On narrow screens the sidebar's children join the layout grid, so the brand
-   and the release menu share the top row. */
+/* Sidebar children join the grid, so the menu bar sits above the content */
 .release-layout {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	column-gap: 1rem;
-}
-
-.release-brand {
-	grid-column: 1;
-	justify-self: start;
-	/* 64px tall with the logo centred in the first cell of the 64px background grid */
-	padding: 12px 0 12px 12px;
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-	color: var(--color-text);
-	font-size: 1.05rem;
-	font-weight: 800;
-	text-decoration: none;
-
-	svg {
-		width: 40px;
-		height: 40px;
-		flex-shrink: 0;
-	}
-}
-
-.release-download {
-	display: none;
-	grid-column: 2;
-	grid-row: 1;
-	align-self: center;
-	margin-right: 1.25rem;
-	padding: 0.55rem 1.1rem;
-	border-radius: var(--radius);
-	background: linear-gradient(
-		to bottom,
-		color-mix(in srgb, var(--color-accent), #fff 15%),
-		var(--color-accent)
-	);
-	color: #000;
-	font-weight: 700;
-	text-decoration: none;
-	white-space: nowrap;
-
-	&:hover,
-	&:focus {
-		color: #000;
-		text-decoration: underline;
-		background: linear-gradient(
-			to bottom,
-			#fff,
-			color-mix(in srgb, var(--color-accent), #fff 70%)
-		);
-	}
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .release-sidebar {
 	--timeline-line: hsl(216 30% 22%);
 	--timeline-dot: hsl(216 30% 38%);
-	/* The rail and dots sit in a gutter as wide as the brand logo, and the text
-	   after it starts where the wordmark does */
+	/* Gutter holding the rail and dots, as wide as the header logo */
 	--timeline-gutter: 40px;
+	/* Colour behind the timeline and inside the hollow dots */
+	--timeline-surface: var(--color-bg-alt);
 
 	display: contents;
 }
 
-.release-main {
-	grid-column: 1 / -1;
-}
-
 .release-timeline-button {
-	anchor-name: --release-timeline-button;
-	grid-column: 2;
-	grid-row: 1;
-	align-self: center;
-	margin-right: 1.25rem;
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
-	padding: 0.55rem 1rem;
-	border: 1px solid var(--timeline-line);
-	border-radius: var(--radius);
-	background: var(--color-bg-raised);
-	color: var(--color-text);
+	gap: 8px;
+	height: 48px;
+	padding: 0 24px;
+	border: 0;
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-bg);
+	color: var(--color-text-secondary);
 	font: inherit;
-	font-weight: 700;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 24px;
 	cursor: pointer;
 
-	&::after {
+	&:hover {
+		color: var(--color-text);
+	}
+
+	/* Menu icon of three lines */
+	&::before {
 		content: "";
-		width: 0.5rem;
-		height: 0.5rem;
-		border-right: 2px solid var(--color-accent);
-		border-bottom: 2px solid var(--color-accent);
-		rotate: 45deg;
-		translate: 0 -2px;
+		width: 14px;
+		height: 14px;
+		background: currentColor;
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 2.5h12v1.5H1zm0 3.75h12v1.5H1zm0 3.75h12v1.5H1z'/%3E%3C/svg%3E");
+	}
+
+	@media (min-width: 768px) {
+		padding: 0 32px;
 	}
 }
 
-/* The open list drops below the menu button, aligned to its right edge */
+/* The open list is a left drawer that slides in */
 .release-timeline-menu {
-	inset: auto;
-	top: calc(anchor(--release-timeline-button bottom) + 0.5rem);
-	right: anchor(--release-timeline-button right);
-	width: min(20rem, calc(100vw - 2.5rem));
+	inset: 0 auto 0 0;
+	width: min(320px, calc(100vw - 64px));
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
 	padding: 0;
+	border: 0;
+	border-right: 1px solid var(--color-border);
+	background: var(--color-bg-alt);
+	color: inherit;
 	overflow: hidden;
-	border: 1px solid var(--timeline-line);
-	border-radius: var(--radius);
-	background: var(--color-bg-raised);
+	translate: -100%;
+	transition:
+		translate 250ms var(--ease-out),
+		overlay 250ms allow-discrete,
+		display 250ms allow-discrete;
+
+	&:popover-open {
+		display: flex;
+		flex-direction: column;
+		translate: 0;
+
+		@starting-style {
+			translate: -100%;
+		}
+	}
 
 	&::backdrop {
-		background: rgba(0, 0, 0, 0.92);
+		background: rgb(0 0 0 / 60%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
 	}
 }
 
 .release-timeline {
-	max-height: 60vh;
+	flex: 1;
+	min-height: 0;
 	overflow-x: hidden;
 	overflow-y: auto;
 	overscroll-behavior: contain;
@@ -157,10 +124,9 @@ html {
 	padding: 1rem 0.75rem 0.4rem 0.6rem;
 	margin-left: var(--timeline-gutter);
 	color: var(--color-accent);
-	font-size: 0.7rem;
-	font-weight: 800;
+	font-size: 0.75rem;
+	font-weight: 600;
 	line-height: 1;
-	letter-spacing: 0.12em;
 
 	&:first-child::before {
 		display: none;
@@ -177,16 +143,13 @@ html {
 	margin: 0 0.5rem 0 var(--timeline-gutter);
 	border-radius: var(--radius);
 	color: var(--color-text-secondary);
-	font-size: 0.9rem;
+	font-size: 0.875rem;
 	line-height: 1.25;
 	text-decoration: none;
 	white-space: nowrap;
-	transition:
-		background 0.15s,
-		color 0.15s;
 
 	&:hover {
-		background: var(--color-surface-hover);
+		background: hsl(216 50% 13%);
 		color: var(--color-text);
 	}
 
@@ -212,8 +175,7 @@ html {
 		height: 12px;
 		border: 2px solid var(--timeline-dot);
 		border-radius: 50%;
-		background: var(--color-bg);
-		transition: border-color 0.15s;
+		background: var(--timeline-surface);
 	}
 
 	&:hover::after {
@@ -221,8 +183,7 @@ html {
 	}
 
 	b {
-		color: hsl(216 40% 94%);
-		font-weight: 700;
+		font-weight: 500;
 	}
 
 	em {
@@ -242,7 +203,7 @@ html {
 		background: color-mix(in srgb, var(--color-accent) 15%, transparent);
 
 		b {
-			color: var(--color-text);
+			color: var(--color-accent);
 		}
 
 		&::after {
@@ -265,38 +226,20 @@ html {
 }
 
 @media (min-width: 900px) {
-	/* The sidebar spans both rows, so it runs from the top of the page to the
-	   bottom and its sticky 100vh column always fits the viewport. Column and
-	   row sizes follow the 64px background grid. */
+	/* Sticky below the header, four 64px background grid cells wide */
 	.release-layout {
-		grid-template-columns: 256px minmax(0, 1fr);
-		grid-template-rows: 64px 1fr;
-		column-gap: 0;
+		grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 	}
 
 	.release-sidebar {
-		grid-column: 1;
-		grid-row: 1 / -1;
 		align-self: start;
 		position: sticky;
-		top: 0;
+		top: var(--header-height);
 		display: flex;
 		flex-direction: column;
-		height: 100vh;
-	}
-
-	.release-brand {
-		padding-right: 12px;
-	}
-
-	.release-download {
-		display: block;
-		justify-self: end;
-	}
-
-	.release-main {
-		grid-column: 2;
-		grid-row: 2;
+		height: calc(100vh - var(--header-height));
+		border-right: 1px solid var(--color-border);
+		background: var(--timeline-surface);
 	}
 
 	.release-timeline-button {
@@ -309,11 +252,7 @@ html {
 	}
 
 	.release-timeline {
-		flex: 1;
-		min-height: 0;
-		max-height: none;
-		/* Matches the brand's left padding, so the rail runs under the centre of
-		   the logo */
+		/* Aligns the rail with the centre of the header logo */
 		padding-left: 12px;
 	}
 }
@@ -366,14 +305,15 @@ html {
 		h2 {
 			margin: 0 0 1rem;
 			font-size: 1.75rem;
+			font-weight: 800;
 			letter-spacing: -0.01em;
 			text-align: center;
 		}
 	}
 
 	.release-content {
-		font-size: 1.0625rem;
-		line-height: 1.7;
+		font-size: 1rem;
+		line-height: 1.75;
 		color: hsl(216 30% 88%);
 		overflow-wrap: anywhere;
 
@@ -386,6 +326,7 @@ html {
 			line-height: 1.25;
 			letter-spacing: -0.01em;
 			margin: 2.5rem 0 0.75rem 0;
+			font-weight: 800;
 
 			&:first-child {
 				margin-top: 0;
@@ -424,11 +365,16 @@ html {
 		}
 
 		code {
-			background: rgb(255 255 255 / 10%);
-			border-radius: 3px;
-			padding: 0.2em 0.4em;
 			font-family: var(--font-mono);
 			box-decoration-break: clone;
+		}
+
+		:not(pre) > code {
+			background: rgb(101 117 133 / 16%);
+			border-radius: 4px;
+			padding: 3px 6px;
+			color: var(--color-accent);
+			font-size: 0.875em;
 		}
 
 		pre {

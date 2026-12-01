@@ -10,6 +10,7 @@
 	box-sizing: border-box;
 	--color-accent: #63a1ff;
 	--color-bg: hsl(216 40% 8%);
+	--color-bg-alt: hsl(216 40% 6%);
 	--color-bg-raised: hsl(216 50% 10%);
 	--color-surface: rgb(255 255 255 / 3%);
 	--color-surface-hover: rgb(255 255 255 / 6%);
@@ -18,6 +19,18 @@
 	--color-text: #fff;
 	--color-text-secondary: hsl(216 30% 78%);
 	--color-text-muted: hsl(216 15% 62%);
+	--accent-gradient: linear-gradient(
+		to bottom,
+		color-mix(in srgb, var(--color-accent), #fff 15%),
+		var(--color-accent)
+	);
+	--accent-gradient-hover: linear-gradient(
+		to bottom,
+		#fff,
+		color-mix(in srgb, var(--color-accent), #fff 70%)
+	);
+	--header-height: 64px;
+	--sidebar-width: 256px;
 	--radius: 8px;
 	--radius-lg: 12px;
 	--section-space: clamp(4rem, 8vw, 7rem);
@@ -25,6 +38,7 @@
 	--font-mono:
 		ui-monospace, SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
 	scrollbar-width: thin;
+	scrollbar-gutter: stable;
 	scrollbar-color: rgb(71 168 255 / 50%) var(--color-bg);
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -33,7 +47,7 @@
 }
 
 :target {
-	scroll-margin-top: 3rem;
+	scroll-margin-top: var(--header-height);
 }
 
 *,
@@ -44,13 +58,12 @@
 
 html:has(dialog[open]) {
 	overflow: hidden;
-	scrollbar-gutter: stable;
 }
 
 body {
 	margin: 0;
 	font:
-		16px / 1.5 Manrope,
+		500 16px / 1.5 Manrope,
 		-apple-system,
 		BlinkMacSystemFont,
 		"Segoe UI",
@@ -151,11 +164,7 @@ a {
 			color: #000;
 			text-decoration: none;
 			cursor: pointer;
-			background: linear-gradient(
-				to bottom,
-				color-mix(in srgb, var(--color-accent), #fff 15%),
-				var(--color-accent)
-			);
+			background: var(--accent-gradient);
 			border: none;
 			border-radius: 0.75rem;
 			font-size: 1.5rem;
@@ -176,11 +185,7 @@ a {
 			&:focus {
 				text-decoration: none;
 				color: #000;
-				background: linear-gradient(
-					to bottom,
-					#fff,
-					color-mix(in srgb, var(--color-accent), #fff 70%)
-				);
+				background: var(--accent-gradient-hover);
 
 				span {
 					text-decoration: underline;
@@ -905,147 +910,171 @@ a {
 	}
 }
 
-.floating-nav {
-	position: fixed;
-	top: 1rem;
-	left: 0;
-	right: 0;
-	margin: 0 auto;
-	width: fit-content;
+.site-header {
+	position: sticky;
+	top: 0;
 	z-index: 100;
 	display: flex;
 	align-items: center;
-	gap: 0.1rem;
-	padding: 0.3rem;
-	animation: nav-pad-reveal linear both;
-	animation-timeline: scroll();
-	animation-range: 70vh 90vh;
-	background: hsl(216 40% 15% / 70%);
-	border: 1px solid hsl(216 50% 30% / 40%);
-	border-radius: 999px;
-	backdrop-filter: blur(20px) saturate(1.5);
-	box-shadow:
-		0 8px 32px rgb(0 0 0 / 40%),
-		inset 0 1px 0 hsl(216 50% 50% / 10%);
+	gap: 1.25rem;
+	height: var(--header-height);
+	padding: 0 20px 0 0;
+	background: color-mix(in srgb, var(--color-bg-alt) 80%, transparent);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--color-border);
+	white-space: nowrap;
 
 	a {
+		text-decoration: none;
+	}
+
+	/* Sidebar-width cell holding the brand, with a short divider on its right edge */
+	.site-lockup {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 0.4rem;
-		padding: 0.35rem 0.7rem;
-		font-size: 0.8rem;
-		font-weight: 500;
-		color: hsl(216 30% 70%);
-		text-decoration: none;
-		border-radius: 999px;
-		transition:
-			color 0.2s,
-			background 0.2s;
-		white-space: nowrap;
+		align-self: stretch;
+		flex-shrink: 0;
+		width: var(--sidebar-width);
+		padding-left: 12px;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: calc(50% - 12px);
+			right: 0;
+			width: 1px;
+			height: 24px;
+			background: var(--color-border);
+		}
+	}
+
+	.site-brand {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--color-text);
+		font-size: 1.05rem;
+		font-weight: 800;
 
 		svg {
-			fill: currentColor;
+			width: 40px;
+			height: 40px;
 			flex-shrink: 0;
 		}
+	}
+
+	.site-links a,
+	.site-icons a {
+		color: var(--color-text-secondary);
 
 		&:hover {
-			color: #fff;
-			background: hsl(216 50% 30% / 40%);
+			color: var(--color-text);
 		}
 	}
 
-	.nav-home {
-		position: absolute;
-		left: -1rem;
+	.site-links {
 		display: flex;
-		padding: 0;
-		background: none;
-		animation: nav-logo-reveal linear both;
-		animation-timeline: scroll();
-		animation-range: 70vh 90vh;
+		align-items: center;
+		gap: 1.25rem;
+		margin-right: auto;
+
+		a {
+			font-size: 0.875rem;
+			font-weight: 500;
+
+			&[aria-current="page"] {
+				color: var(--color-accent);
+			}
+		}
+	}
+
+	.site-icons {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+
+		a {
+			display: flex;
+		}
+
+		.site-wiki {
+			align-items: center;
+			font-size: 0.875rem;
+			font-weight: 500;
+
+			/* Arrow marking a link to another site */
+			&::after {
+				content: "";
+				width: 11px;
+				height: 11px;
+				margin-left: 4px;
+				background: currentColor;
+				opacity: 0.7;
+				mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5v2h6.59L4 18.59 5.41 20 17 8.41V15h2V5H9z'/%3E%3C/svg%3E");
+			}
+		}
 
 		svg {
-			width: 48px;
-			height: 48px;
-			filter: drop-shadow(0 2px 8px rgb(0 0 0 / 40%));
-		}
-
-		&:hover {
-			background: none;
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			animation-name: nav-logo-fade;
+			width: 20px;
+			height: 20px;
+			fill: currentColor;
 		}
 	}
 
-	@media (max-width: 800px) {
-		.nav-label {
+	.site-download {
+		padding: 7px 1.1rem;
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+		color: var(--color-accent);
+		font-weight: 700;
+
+		&:hover,
+		&:focus {
+			color: var(--color-accent);
+			text-decoration: underline;
+			background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+		}
+	}
+
+	/* Short divider between the icons and the Download button */
+	@media (min-width: 1101px) {
+		.site-download {
+			position: relative;
+			margin-left: 13px;
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: calc(50% - 12px);
+				left: -17px;
+				width: 1px;
+				height: 24px;
+				background: var(--color-border);
+			}
+		}
+	}
+
+	@media (max-width: 1100px) {
+		.site-icons {
 			display: none;
 		}
 	}
 
-	@media (max-width: 600px) {
-		top: 0;
-		border-radius: 0;
-		border: 0;
-		overflow-x: auto;
-		width: 100%;
-		padding-left: 0.3rem;
-		animation: none;
-		gap: 0;
-
-		a {
-			padding: 0.35rem 0.4rem;
-		}
-
-		.nav-home {
-			position: static;
-			translate: none;
-			flex-shrink: 0;
-			animation: none;
-			opacity: 1;
-			scale: 1;
-
-			svg {
-				width: 28px;
-				height: 28px;
-				filter: none;
-			}
+	@media (max-width: 960px) {
+		.site-download {
+			display: none;
 		}
 	}
-}
 
-@keyframes nav-logo-reveal {
-	0% {
-		opacity: 0;
-		scale: 0.9;
-		pointer-events: none;
-	}
-	100% {
-		opacity: 1;
-		scale: 1;
-		pointer-events: auto;
-	}
-}
+	@media (max-width: 767px) {
+		.site-lockup {
+			width: 64px;
+		}
 
-@keyframes nav-logo-fade {
-	0% {
-		opacity: 0;
-		pointer-events: none;
-	}
-	100% {
-		opacity: 1;
-		pointer-events: auto;
-	}
-}
-
-@keyframes nav-pad-reveal {
-	0% {
-		padding-left: 0.3rem;
-	}
-	100% {
-		padding-left: 2rem;
+		.site-brand-name {
+			display: none;
+		}
 	}
 }
 

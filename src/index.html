@@ -198,64 +198,36 @@
 				/>
 			</symbol>
 		</svg>
-		<nav class="floating-nav" id="js-nav">
-			<a href="#main" class="nav-home" aria-label="Source 2 Viewer - Back to top">
-				<svg>
-					<title>Source 2 Viewer - Back to top</title>
-					<use href="#s2v-logo" />
-				</svg>
-			</a>
-			<a href="release/%S2V_VERSION%/">Releases</a>
-			<a href="#features">Features</a>
-			<a href="#libraries">Libraries</a>
-			<a href="https://s2v.app/ValveResourceFormat/" aria-label="Docs">
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 24 24"
-					width="16"
-					height="16"
-					style="fill:none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M12 7v14" />
-					<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-				</svg>
-				<span class="nav-label">Docs</span>
-			</a>
-			<a href="https://s2v.app/SchemaExplorer/" aria-label="Schema Explorer">
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 24 24"
-					width="16"
-					height="16"
-					style="fill:none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" />
-					<rect x="3" y="14" width="7" height="7" rx="1" />
-					<circle cx="17.5" cy="17.5" r="3.5" />
-				</svg>
-				<span class="nav-label">Schema Explorer</span>
-			</a>
-			<a href="https://discord.gg/s9QQ7Wg7r4" aria-label="Discord">
-				<svg aria-hidden="true" width="16" height="16">
-					<use href="#icon-discord" />
-				</svg>
-				<span class="nav-label">Discord</span>
-			</a>
-			<a href="https://github.com/ValveResourceFormat/ValveResourceFormat" aria-label="GitHub repository">
-				<svg aria-hidden="true" width="16" height="16">
-					<use href="#icon-github" />
-				</svg>
-				<span class="nav-label">GitHub</span>
-			</a>
-		</nav>
+		<header class="site-header">
+			<div class="site-lockup">
+				<a class="site-brand" href="/" aria-label="Source 2 Viewer">
+					<svg aria-hidden="true">
+						<use href="#s2v-logo" />
+					</svg>
+					<span class="site-brand-name">Source 2 Viewer</span>
+				</a>
+			</div>
+			<nav class="site-links" aria-label="Sites">
+				<a href="/release/">Releases</a>
+				<a href="https://s2v.app/ValveResourceFormat/">Docs</a>
+				<a href="https://s2v.app/SchemaExplorer/">Schema Explorer</a>
+			</nav>
+			<div class="site-icons">
+				<a class="site-wiki" href="https://www.source2.wiki">Wiki</a>
+				<a href="https://discord.gg/s9QQ7Wg7r4">
+					<svg>
+						<title>Discord</title>
+						<use href="#icon-discord" />
+					</svg>
+				</a>
+				<a href="https://github.com/ValveResourceFormat/ValveResourceFormat">
+					<svg>
+						<title>GitHub repository</title>
+						<use href="#icon-github" />
+					</svg>
+				</a>
+			</div>
+		</header>
 		<svg class="background-pattern" aria-hidden="true">
 			<defs>
 				<pattern id="hero" width="64" height="64" x="-1" y="-1" patternUnits="userSpaceOnUse">

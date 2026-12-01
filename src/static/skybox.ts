@@ -7,10 +7,38 @@ const FlipTiming = {
 	duration: 700,
 	easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)',
 };
-const VerticalAxis = { x: 0, y: 1 };
+
+interface ToolTexture {
+	name: string;
+	/** Red, green and blue, 0 to 255. */
+	color: number[];
+}
+
+interface SkyboxFace {
+	element: HTMLElement;
+	svg: SVGSVGElement;
+	/** The `text` of the cloned pattern, redrawn for each tool texture. */
+	label: SVGTextElement;
+}
+
+interface SkyboxTile {
+	element: HTMLElement;
+	/** The front and back of the tile; each flip shows the other one. */
+	faces: SkyboxFace[];
+	name: string;
+	flips: number;
+}
+
+/** Direction the tile turns around, as a rotation axis in the plane of the tile. */
+interface FlipAxis {
+	x: number;
+	y: number;
+}
+
+const VerticalAxis: FlipAxis = { x: 0, y: 1 };
 
 // The labels and colors Source 2 Viewer generates for tools materials and triggers
-const ToolTextures = [
+const ToolTextures: ToolTexture[] = [
 	{ name: 'post process volume', color: [0, 254, 186] },
 	{ name: 'audio blocker', color: [0, 232, 203] },
 	{ name: 'audio modifier', color: [37, 189, 252] },
@@ -82,18 +110,11 @@ const ToolTextures = [
 	{ name: 'the end is never', color: [0, 0, 0] },
 ];
 
-/** @typedef {{name: string, color: number[]}} ToolTexture */
-/** @typedef {{element: HTMLElement, faces: HTMLElement[], name: string, flips: number}} SkyboxTile */
-/** @typedef {{x: number, y: number}} FlipAxis */
-
-/**
- * @param {SVGSVGElement} face
- * @param {ToolTexture} texture
- */
-function DrawToolTexture(face, texture) {
-	const label = face.querySelector('text');
+function DrawToolTexture(face: SkyboxFace, texture: ToolTexture) {
+	const label = face.label;
+	// A missing x attribute means 0
+	const x = label.getAttribute('x') ?? '0';
 	const words = texture.name.toUpperCase().split(' ');
-	const x = label.getAttribute('x');
 	let y =
 		Number(label.getAttribute('y')) -
 		((words.length - 1) * SkyboxLineHeight) / 2;
@@ -103,18 +124,17 @@ function DrawToolTexture(face, texture) {
 	for (const word of words) {
 		const line = document.createElementNS(SvgNamespace, 'tspan');
 		line.setAttribute('x', x);
-		line.setAttribute('y', y);
+		line.setAttribute('y', String(y));
 		line.textContent = word;
 		label.append(line);
 		y += SkyboxLineHeight;
 	}
 
-	face.style.setProperty('--tool-color', `rgb(${texture.color.join(' ')})`);
+	face.svg.style.setProperty('--tool-color', `rgb(${texture.color.join(' ')})`);
 }
 
-/** @param {string} currentName */
-function PickRandomTexture(currentName) {
-	let texture;
+function PickRandomTexture(currentName: string) {
+	let texture: ToolTexture;
 
 	do {
 		texture = ToolTextures[Math.floor(Math.random() * ToolTextures.length)];
@@ -123,19 +143,20 @@ function PickRandomTexture(currentName) {
 	return texture;
 }
 
-/**
- * @param {FlipAxis} axis
- * @param {number} angle
- */
-function GetFlipTransform(axis, angle) {
+function GetFlipTransform(axis: FlipAxis, angle: number) {
 	return `rotate3d(${axis.x}, ${axis.y}, 0, ${angle}deg)`;
 }
 
-/** @param {SkyboxTile} tile */
-function IsFlipping(tile) {
+function IsFlipping(tile: SkyboxTile) {
 	for (const animation of tile.element.getAnimations({ subtree: true })) {
+		const progress = animation.effect?.getComputedTiming().progress;
+
+		if (progress === undefined) {
+			continue;
+		}
+
 		// Once the eased progress reaches 1 the face is flat and only its overshoot remains
-		if (animation.effect.getComputedTiming().progress < 1) {
+		if (progress === null || progress < 1) {
 			return true;
 		}
 	}
@@ -143,12 +164,11 @@ function IsFlipping(tile) {
 	return false;
 }
 
-/**
- * @param {SkyboxTile} tile
- * @param {ToolTexture} texture
- * @param {FlipAxis} [axis]
- */
-function FlipSkyboxTile(tile, texture, axis = VerticalAxis) {
+function FlipSkyboxTile(
+	tile: SkyboxTile,
+	texture: ToolTexture,
+	axis: FlipAxis = VerticalAxis,
+) {
 	if (texture.name === tile.name) {
 		return;
 	}
@@ -158,14 +178,15 @@ function FlipSkyboxTile(tile, texture, axis = VerticalAxis) {
 	tile.name = texture.name;
 
 	const incoming = tile.faces[tile.flips % 2];
-	DrawToolTexture(incoming.firstChild, texture);
+
+	DrawToolTexture(incoming, texture);
 
 	const outgoingEnd = GetFlipTransform(axis, 180);
 	const incomingStart = GetFlipTransform(axis, -180);
 	const incomingEnd = GetFlipTransform(axis, 0);
 
-	outgoing.style.transform = outgoingEnd;
-	incoming.style.transform = incomingEnd;
+	outgoing.element.style.transform = outgoingEnd;
+	incoming.element.style.transform = incomingEnd;
 
 	if (ReducedMotion.matches) {
 		return;
@@ -175,18 +196,23 @@ function FlipSkyboxTile(tile, texture, axis = VerticalAxis) {
 		animation.cancel();
 	}
 
-	outgoing.animate({ transform: [incomingEnd, outgoingEnd] }, FlipTiming);
-	incoming.animate({ transform: [incomingStart, incomingEnd] }, FlipTiming);
+	outgoing.element.animate(
+		{ transform: [incomingEnd, outgoingEnd] },
+		FlipTiming,
+	);
+	incoming.element.animate(
+		{ transform: [incomingStart, incomingEnd] },
+		FlipTiming,
+	);
 }
 
-/**
- * @param {AudioContext} audio
- * @param {BiquadFilterType} type
- * @param {number} frequency
- * @param {number} q
- * @param {AudioNode} output
- */
-function CreateFilter(audio, type, frequency, q, output) {
+function CreateFilter(
+	audio: AudioContext,
+	type: BiquadFilterType,
+	frequency: number,
+	q: number,
+	output: AudioNode,
+) {
 	const filter = audio.createBiquadFilter();
 	filter.type = type;
 	filter.frequency.value = frequency;
@@ -196,8 +222,7 @@ function CreateFilter(audio, type, frequency, q, output) {
 	return filter;
 }
 
-/** @param {AudioContext} audio */
-function CreateNoiseBuffer(audio) {
+function CreateNoiseBuffer(audio: AudioContext) {
 	const noise = audio.createBuffer(1, audio.sampleRate * 0.1, audio.sampleRate);
 	const samples = noise.getChannelData(0);
 
@@ -208,15 +233,14 @@ function CreateNoiseBuffer(audio) {
 	return noise;
 }
 
-/**
- * @param {AudioContext} audio
- * @param {AudioBuffer} noise
- * @param {AudioNode[]} filters
- * @param {number} time
- * @param {number} level
- * @param {number} decay
- */
-function PlayTick(audio, noise, filters, time, level, decay) {
+function PlayTick(
+	audio: AudioContext,
+	noise: AudioBuffer,
+	filters: AudioNode[],
+	time: number,
+	level: number,
+	decay: number,
+) {
 	const source = audio.createBufferSource();
 	source.buffer = noise;
 
@@ -233,13 +257,12 @@ function PlayTick(audio, noise, filters, time, level, decay) {
 	source.stop(time + decay * 6);
 }
 
-/**
- * @param {AudioContext} audio
- * @param {AudioBuffer} noise
- * @param {number} volume
- * @param {number} time
- */
-function PlayFlipSound(audio, noise, volume, time) {
+function PlayFlipSound(
+	audio: AudioContext,
+	noise: AudioBuffer,
+	volume: number,
+	time: number,
+) {
 	const pitch = 0.95 + Math.random() * 0.1;
 
 	const output = audio.createGain();
@@ -258,18 +281,26 @@ function PlayFlipSound(audio, noise, volume, time) {
 	PlayTick(audio, noise, filters, secondTickTime, 1, 0.012);
 }
 
-/** @param {HTMLElement} skybox */
-export function InitSkybox(skybox) {
-	const pattern = skybox.querySelector('pattern');
-	const tiles = new Map();
+/** Makes the page's skybox element flip its tiles on hover, click and at random. */
+export function InitSkybox() {
+	const skybox = document.querySelector('.skybox');
+	const pattern = skybox?.querySelector('pattern');
+
+	if (skybox instanceof HTMLElement && pattern) {
+		StartSkybox(skybox, pattern);
+	}
+}
+
+function StartSkybox(skybox: HTMLElement, pattern: SVGPatternElement) {
+	const tiles = new Map<string, SkyboxTile>();
 	let hoveredCell = '';
 	let waveName = 'skybox';
-	let audio = null;
-	let noise = null;
-	let flipTimer = 0;
-	let tileSize;
-	let columns;
-	let rows;
+	let audio: AudioContext | null = null;
+	let noise: AudioBuffer | null = null;
+	let flipTimer: ReturnType<typeof setInterval> | undefined;
+	let tileSize = 0;
+	let columns = 0;
+	let rows = 0;
 
 	function FitTiles() {
 		columns = Math.max(1, Math.round(skybox.clientWidth / SkyboxTileSize));
@@ -288,12 +319,7 @@ export function InitSkybox(skybox) {
 
 	new ResizeObserver(FitTiles).observe(skybox);
 
-	/**
-	 * @param {number} column
-	 * @param {number} row
-	 * @returns {SkyboxTile}
-	 */
-	function GetTile(column, row) {
+	function GetTile(column: number, row: number): SkyboxTile {
 		const cell = `${column},${row}`;
 		let tile = tiles.get(cell);
 
@@ -303,14 +329,14 @@ export function InitSkybox(skybox) {
 
 		const element = document.createElement('div');
 		element.className = 'skybox-tile';
-		element.style.setProperty('--column', column);
-		element.style.setProperty('--row', row);
+		element.style.setProperty('--column', String(column));
+		element.style.setProperty('--row', String(row));
 
-		const faces = [];
+		const faces: SkyboxFace[] = [];
 
 		for (let i = 0; i < 2; i++) {
-			const face = document.createElement('div');
-			face.className = 'skybox-face';
+			const faceElement = document.createElement('div');
+			faceElement.className = 'skybox-face';
 
 			const svg = document.createElementNS(SvgNamespace, 'svg');
 			svg.setAttribute('viewBox', `0 0 ${SkyboxTileSize} ${SkyboxTileSize}`);
@@ -319,9 +345,15 @@ export function InitSkybox(skybox) {
 				svg.append(child.cloneNode(true));
 			}
 
-			face.append(svg);
-			element.append(face);
-			faces.push(face);
+			const label = svg.querySelector('text');
+
+			if (!label) {
+				throw new Error('The skybox pattern has no text label');
+			}
+
+			faceElement.append(svg);
+			element.append(faceElement);
+			faces.push({ element: faceElement, svg, label });
 		}
 
 		skybox.append(element);
@@ -331,11 +363,7 @@ export function InitSkybox(skybox) {
 		return tile;
 	}
 
-	/**
-	 * @param {number} column
-	 * @param {number} row
-	 */
-	function FlipIdleCell(column, row) {
+	function FlipIdleCell(column: number, row: number) {
 		const tile = GetTile(column, row);
 
 		if (!IsFlipping(tile)) {
@@ -343,8 +371,7 @@ export function InitSkybox(skybox) {
 		}
 	}
 
-	/** @param {MouseEvent} e */
-	function GetCellAt(e) {
+	function GetCellAt(e: MouseEvent) {
 		const bounds = skybox.getBoundingClientRect();
 		const column = Math.floor((e.clientX - bounds.left) / tileSize);
 		const row = Math.floor((e.clientY - bounds.top) / tileSize);
@@ -353,6 +380,11 @@ export function InitSkybox(skybox) {
 	}
 
 	skybox.addEventListener('pointermove', (e) => {
+		// No cells exist until the skybox has a size
+		if (tileSize === 0) {
+			return;
+		}
+
 		const { column, row } = GetCellAt(e);
 		const cell = `${column},${row}`;
 
@@ -365,12 +397,16 @@ export function InitSkybox(skybox) {
 	});
 
 	skybox.addEventListener('click', (e) => {
-		if (!audio) {
+		if (tileSize === 0) {
+			return;
+		}
+
+		if (!audio || !noise) {
 			audio = new AudioContext();
 			noise = CreateNoiseBuffer(audio);
 		}
 
-		audio.resume();
+		void audio.resume();
 
 		const origin = GetCellAt(e);
 		const texture = PickRandomTexture(waveName);
@@ -382,7 +418,7 @@ export function InitSkybox(skybox) {
 				const offsetY = row - origin.row;
 				const distance = Math.hypot(offsetX, offsetY);
 
-				let axis;
+				let axis: FlipAxis | undefined;
 
 				if (Math.abs(offsetY) > Math.abs(offsetX)) {
 					axis = { x: -Math.sign(offsetY), y: 0 };
@@ -410,6 +446,10 @@ export function InitSkybox(skybox) {
 	});
 
 	function FlipRandomCell() {
+		if (document.hidden) {
+			return;
+		}
+
 		FlipIdleCell(
 			Math.floor(Math.random() * columns),
 			Math.floor(Math.random() * rows),

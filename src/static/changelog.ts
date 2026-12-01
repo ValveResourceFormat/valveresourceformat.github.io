@@ -1,14 +1,21 @@
-import { ShuffleContributors } from './contributors.js';
-import { InitSkybox } from './skybox.js';
+import { ShuffleContributors } from './contributors.ts';
+import { InitSkybox } from './skybox.ts';
+
+type ChangelogMedia = HTMLImageElement | HTMLVideoElement;
 
 const MEDIA_SELECTOR =
 	'.changelog-media-wrapper > img, .changelog-media-wrapper > video';
 
-/** @param {MouseEvent} e */
-function OnChangelogClick(e) {
+function OnChangelogClick(e: MouseEvent) {
+	if (!(e.target instanceof Element)) {
+		return;
+	}
+
 	const media = e.target.closest(MEDIA_SELECTOR);
 
-	if (!media) {
+	if (
+		!(media instanceof HTMLImageElement || media instanceof HTMLVideoElement)
+	) {
 		return;
 	}
 
@@ -16,14 +23,11 @@ function OnChangelogClick(e) {
 	OpenMediaModal(media);
 }
 
-/** @type {HTMLDialogElement|null} */
-let mediaModal = null;
+let mediaModal: HTMLDialogElement | null = null;
 
-/** @type {HTMLImageElement|HTMLVideoElement|null} */
-let modalMedia = null;
+let modalMedia: ChangelogMedia | null = null;
 
-/** @type {HTMLElement|null} */
-let modalMediaWrapper = null;
+let modalMediaWrapper: HTMLElement | null = null;
 
 function CreateMediaModal() {
 	const modal = document.createElement('dialog');
@@ -33,7 +37,7 @@ function CreateMediaModal() {
 	closeBtn.className = 'changelog-modal-close';
 	closeBtn.ariaLabel = 'Close';
 	closeBtn.textContent = '×';
-	closeBtn.onclick = CloseMediaModal;
+	closeBtn.addEventListener('click', CloseMediaModal);
 	modal.appendChild(closeBtn);
 
 	modal.addEventListener('click', (e) => {
@@ -63,25 +67,31 @@ function CreateMediaModal() {
 /**
  * Moves the media itself into the modal, so a video keeps playing from the
  * same frame.
- * @param {HTMLImageElement|HTMLVideoElement} media
  */
-function OpenMediaModal(media) {
-	mediaModal ??= CreateMediaModal();
+function OpenMediaModal(media: ChangelogMedia) {
+	const wrapper = media.parentElement;
+
+	if (!wrapper) {
+		return;
+	}
+
+	const modal = mediaModal ?? CreateMediaModal();
+	mediaModal = modal;
 	modalMedia = media;
-	modalMediaWrapper = media.parentElement;
+	modalMediaWrapper = wrapper;
 
 	// Hold the wrapper height so the article does not reflow without the media.
-	modalMediaWrapper.style.height = `${modalMediaWrapper.getBoundingClientRect().height}px`;
+	wrapper.style.height = `${wrapper.getBoundingClientRect().height}px`;
 	media.style.viewTransitionName = 'changelog-media';
 
-	RunViewTransition(() => {
-		if (media.localName === 'video') {
+	document.startViewTransition(() => {
+		if (media instanceof HTMLVideoElement) {
 			media.controls = true;
 			media.play().catch(() => {});
 		}
 
-		mediaModal.appendChild(media);
-		mediaModal.showModal();
+		modal.appendChild(media);
+		modal.showModal();
 	});
 }
 
@@ -92,28 +102,14 @@ function CloseMediaModal() {
 		return;
 	}
 
-	const finished = RunViewTransition(() => {
+	const transition = document.startViewTransition(() => {
 		ReturnModalMedia();
-		mediaModal.close();
+		mediaModal?.close();
 	});
 
-	finished.then(() => {
+	void transition.finished.then(() => {
 		media.style.viewTransitionName = '';
 	});
-}
-
-/**
- * Runs a DOM update in a view transition, or directly where the browser has
- * none. Returns a promise that settles when the animation ends.
- * @param {() => void} update
- */
-function RunViewTransition(update) {
-	if (!document.startViewTransition) {
-		update();
-		return Promise.resolve();
-	}
-
-	return document.startViewTransition(update).finished;
 }
 
 /**
@@ -122,28 +118,33 @@ function RunViewTransition(update) {
  */
 function ReturnModalMedia() {
 	const media = modalMedia;
+	const wrapper = modalMediaWrapper;
 
-	if (!media) {
+	if (!media || !wrapper) {
 		return null;
 	}
 
 	modalMedia = null;
 
-	if (media.localName === 'video') {
+	if (media instanceof HTMLVideoElement) {
 		media.controls = false;
 		// Sound turned on in the modal stays off in the article.
 		media.muted = true;
 	}
 
-	modalMediaWrapper.appendChild(media);
-	modalMediaWrapper.style.height = '';
+	wrapper.appendChild(media);
+	wrapper.style.height = '';
 
 	return media;
 }
 
 function ScrollTimelineToCurrent() {
 	const timeline = document.querySelector('.release-timeline');
-	const current = timeline.querySelector('.is-current');
+	const current = timeline?.querySelector('.is-current');
+
+	if (!(timeline instanceof HTMLElement) || !(current instanceof HTMLElement)) {
+		return;
+	}
 
 	if (timeline.clientHeight) {
 		timeline.scrollTop = current.offsetTop - timeline.clientHeight / 2;
@@ -159,11 +160,17 @@ function AutoplayVideos() {
 
 	const observer = new IntersectionObserver((entries) => {
 		for (const entry of entries) {
+			const video = entry.target;
+
+			if (!(video instanceof HTMLVideoElement)) {
+				continue;
+			}
+
 			if (entry.isIntersecting) {
 				// Browsers that still block muted autoplay leave the poster showing.
-				entry.target.play().catch(() => {});
+				video.play().catch(() => {});
 			} else {
-				entry.target.pause();
+				video.pause();
 			}
 		}
 	});
@@ -177,27 +184,26 @@ function AutoplayVideos() {
 
 document
 	.getElementById('changelog')
-	.addEventListener('click', OnChangelogClick);
+	?.addEventListener('click', OnChangelogClick);
 
 AutoplayVideos();
 
 ScrollTimelineToCurrent();
 
-const thanks = document.querySelector('.release-thanks .contributor-list');
-if (thanks) {
-	ShuffleContributors(thanks);
-}
+ShuffleContributors('.release-thanks .contributor-list');
 
 const timelineMenu = document.querySelector('.release-timeline-menu');
-timelineMenu.addEventListener('toggle', (e) => {
-	if (e.newState === 'open') {
-		ScrollTimelineToCurrent();
-	}
-});
+if (timelineMenu instanceof HTMLElement) {
+	timelineMenu.addEventListener('toggle', (e) => {
+		if (e.newState === 'open') {
+			ScrollTimelineToCurrent();
+		}
+	});
 
-// The menu is only a popover below the sidebar breakpoint.
-matchMedia('(min-width: 900px)').addEventListener('change', () =>
-	timelineMenu.hidePopover(),
-);
+	// The menu is only a popover below the sidebar breakpoint.
+	matchMedia('(min-width: 900px)').addEventListener('change', () =>
+		timelineMenu.hidePopover(),
+	);
+}
 
-InitSkybox(document.querySelector('.skybox'));
+InitSkybox();

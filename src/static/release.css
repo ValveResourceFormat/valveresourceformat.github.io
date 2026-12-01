@@ -7,8 +7,9 @@
 }
 
 .release-sidebar {
-	--timeline-line: hsl(216 30% 22%);
-	--timeline-dot: hsl(216 30% 38%);
+	--timeline-line: light-dark(#cdd2dc, hsl(216 30% 22%));
+	--timeline-dot: light-dark(#9aa3b2, hsl(216 30% 38%));
+	--timeline-row-hover: light-dark(#e2e5ec, hsl(216 50% 13%));
 	/* Gutter holding the rail and dots, as wide as the header logo */
 	--timeline-gutter: 40px;
 	/* Colour behind the timeline and inside the hollow dots */
@@ -81,7 +82,7 @@
 	}
 
 	&::backdrop {
-		background: rgb(0 0 0 / 60%);
+		background: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -149,7 +150,7 @@
 	white-space: nowrap;
 
 	&:hover {
-		background: hsl(216 50% 13%);
+		background: var(--timeline-row-hover);
 		color: var(--color-text);
 	}
 
@@ -190,7 +191,7 @@
 		padding: 0.2rem 0.45rem;
 		border-radius: 99px;
 		background: color-mix(in srgb, var(--color-accent) 18%, transparent);
-		color: var(--color-accent);
+		color: var(--color-accent-strong);
 		font-size: 0.625rem;
 		font-style: normal;
 		font-weight: 800;
@@ -203,7 +204,7 @@
 		background: color-mix(in srgb, var(--color-accent) 15%, transparent);
 
 		b {
-			color: var(--color-accent);
+			color: var(--color-accent-strong);
 		}
 
 		&::after {
@@ -314,7 +315,7 @@
 	.release-content {
 		font-size: 1rem;
 		line-height: 1.75;
-		color: hsl(216 30% 88%);
+		color: var(--color-text-body);
 		overflow-wrap: anywhere;
 
 		h2,
@@ -373,12 +374,12 @@
 			background: rgb(101 117 133 / 16%);
 			border-radius: 4px;
 			padding: 3px 6px;
-			color: var(--color-accent);
+			color: var(--color-accent-strong);
 			font-size: 0.875em;
 		}
 
 		pre {
-			background: rgb(255 255 255 / 5%);
+			background: var(--color-panel);
 			border-radius: 6px;
 			padding: 1rem;
 			overflow-x: auto;
@@ -400,11 +401,11 @@
 				display: flex;
 				align-items: center;
 				gap: 0.5rem;
-				color: rgb(255 255 255 / 90%);
+				color: light-dark(var(--color-text), rgb(255 255 255 / 90%));
 				transition: background 0.2s ease;
 
 				&:hover {
-					background: rgb(255 255 255 / 5%);
+					background: var(--color-panel);
 				}
 			}
 		}
@@ -446,7 +447,7 @@
 				width: 100%;
 				height: auto;
 				border-radius: 6px;
-				border: 1px solid rgba(255, 255, 255, 0.08);
+				border: 1px solid var(--color-media-border);
 				cursor: zoom-in;
 				transition: border-color 200ms ease;
 
@@ -502,7 +503,7 @@
 	}
 
 	&::backdrop {
-		background: rgba(0, 0, 0, 0.92);
+		background: light-dark(rgb(248 249 251 / 92%), rgb(0 0 0 / 92%));
 		backdrop-filter: blur(4px);
 	}
 
@@ -513,16 +514,16 @@
 		max-width: 90vw;
 		max-height: 90vh;
 		border-radius: var(--radius);
-		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+		box-shadow: 0 20px 60px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 50%));
 	}
 
 	.changelog-modal-close {
 		position: fixed;
 		top: 1.5rem;
 		right: 1.5rem;
-		background: rgba(255, 255, 255, 0.1);
+		background: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
 		border: none;
-		color: #fff;
+		color: var(--color-text);
 		font-size: 2rem;
 		line-height: 1;
 		width: 48px;
@@ -533,7 +534,7 @@
 		z-index: 1;
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.2);
+			background: light-dark(rgb(0 0 0 / 16%), rgb(255 255 255 / 20%));
 		}
 	}
 

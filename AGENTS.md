@@ -6,15 +6,31 @@ The build fetches releases from the GitHub API. Pass a token so it is not rate l
 GITHUB_TOKEN=$(gh auth token) npm run build
 ```
 
+Check formatting, lint, types and tests:
+
+```bash
+npm test
+```
+
+# Structure
+
+- Pages are React components in `src/pages`, rendered to static HTML at build time. React does not run in the browser.
+- A page module default-exports its component and exports `routes(data)`, which lists the files it renders.
+- Shared layout is in `src/components`: use `Document`, `Sprite` and `SiteHeader` on every page.
+- Page behaviour is plain modules in `src/static`, loaded through the `scripts` prop of `Document`.
+- URLs in components are root-absolute (`/static/...`).
+- GitHub data, the media cache and the page renderer are in `build`.
+
 # Translation guidelines
 
-This site has localized pages (e.g. `ru.html`) based on `index.html`.
+The localized pages `src/pages/HomeRu.tsx` and `src/pages/HomeZhHans.tsx` are based on `src/pages/Home.tsx`.
 
 ## Structure
 
-- `index.html` is the English original and source of truth.
-- Translated pages are simplified: no JS, no JSON-LD, no changelog, no libraries/code section, no nav bar.
-- SVG icons, logos, and game icons are copied as-is.
+- `Home.tsx` with its components in `src/components/home` is the English original and source of truth.
+- Translated pages are simplified: no JSON-LD, no changelog, no libraries/code section.
+- Translated pages pass their header text to `SiteHeader` through `labels`.
+- SVG icons, logos, and game icons are shared components.
 
 ## Translation rules
 
@@ -25,4 +41,4 @@ This site has localized pages (e.g. `ru.html`) based on `index.html`.
 
 ## When updating translations
 
-After any content change to `index.html`, check if translated pages need corresponding updates.
+After any content change to the home page, check if translated pages need corresponding updates.

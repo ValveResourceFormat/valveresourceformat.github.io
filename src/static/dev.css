@@ -1,0 +1,129 @@
+@import "./style.css";
+
+:root {
+	--color-dev-text: light-dark(#4b5260, rgb(255 255 255 / 70%));
+	--color-dev-badge: light-dark(#8a5a00, rgb(255 200 100));
+	--color-dev-warning: light-dark(#8a5a00, rgb(255 200 100 / 70%));
+	--color-dev-info: light-dark(#5f6672, rgb(255 255 255 / 40%));
+	--color-dev-info-link: light-dark(#4b5260, rgb(255 255 255 / 50%));
+	--color-dev-button: light-dark(#1c64d9, #458fff);
+}
+
+main {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: calc(100vh - var(--header-height));
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.border-v {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: calc(50% - 320px);
+	width: 6px;
+	background: repeating-linear-gradient(
+		-45deg,
+		rgb(255 170 0 / 60%),
+		rgb(255 170 0 / 60%) 6px,
+		rgb(30 30 30) 6px,
+		rgb(30 30 30) 12px
+	);
+	pointer-events: none;
+}
+
+@media (min-width: 900px) {
+	main {
+		padding-left: var(--sidebar-width);
+	}
+
+	.border-v {
+		left: calc(var(--sidebar-width) - 6px);
+	}
+}
+
+.under-construction {
+	position: fixed;
+	bottom: 16px;
+	left: calc(50% - 16px);
+	pointer-events: none;
+	image-rendering: pixelated;
+}
+
+.card {
+	max-width: 560px;
+	padding: 0 1.5rem;
+}
+
+h1 {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 2rem;
+	font-weight: 700;
+	margin: 0 0 1.5rem;
+}
+
+h1 svg {
+	width: 42px;
+	height: 42px;
+	flex-shrink: 0;
+}
+
+.badge {
+	font-size: 1rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	background: rgb(255 170 0 / 15%);
+	color: var(--color-dev-badge);
+	border: 1px solid rgb(255 170 0 / 25%);
+	border-radius: 4px;
+	padding: 0em 0.45em;
+}
+
+p {
+	color: var(--color-dev-text);
+	margin: 0 0 0.75rem;
+}
+
+.warning {
+	color: var(--color-dev-warning);
+	font-size: 0.9375rem;
+	margin-bottom: 2rem;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 2rem;
+	background: var(--color-dev-button);
+	color: #fff;
+	text-decoration: none;
+	border-radius: 8px;
+	font-size: 1.1875rem;
+	font-weight: 600;
+	transition: background 0.15s;
+}
+
+.btn:hover {
+	background: var(--color-accent-strong);
+}
+
+.build-info {
+	color: var(--color-dev-info);
+	font-size: 0.875rem;
+	margin-top: 1rem;
+	line-height: 1.7;
+}
+
+.build-info a {
+	color: var(--color-dev-info-link);
+}
+
+.build-info a:hover {
+	color: var(--color-text);
+}

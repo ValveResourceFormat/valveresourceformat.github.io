@@ -28,13 +28,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version: latest
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Test
+        run: vp run test
 
       - name: Cache release media
         uses: actions/cache@v6
@@ -44,7 +44,7 @@ jobs:
           restore-keys: github-media-
 
       - name: Build
-        run: npm run build
+        run: vp run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

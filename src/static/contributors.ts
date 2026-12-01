@@ -1,8 +1,11 @@
-/**
- * Shows contributors in a random order, so nobody is always first.
- * @param {HTMLElement} container
- */
-export function ShuffleContributors(container) {
+/** Shows the contributors in the element matching the selector in a random order, so nobody is always first. */
+export function ShuffleContributors(selector: string) {
+	const container = document.querySelector(selector);
+
+	if (!container) {
+		return;
+	}
+
 	const contributors = [...container.children];
 
 	for (let i = contributors.length - 1; i > 0; i--) {

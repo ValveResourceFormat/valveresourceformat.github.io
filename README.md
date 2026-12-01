@@ -13,6 +13,7 @@ npm run dev
 npm run build
 npm run preview # preview the production build locally
 
-# Lint, formatting
-npm run fix
+# Formatting, lint, types and tests
+npm test
+npm run fix # apply formatting and lint fixes
 ```

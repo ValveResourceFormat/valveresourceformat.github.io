@@ -23,9 +23,15 @@ interface ReleasePageProps {
 	release: Release;
 	/** Every release, newest first. */
 	releases: Release[];
+	/** Renders the layout without the notes and refreshes to the release page. */
+	redirect?: boolean;
 }
 
-export default function ReleasePage({ release, releases }: ReleasePageProps) {
+export default function ReleasePage({
+	release,
+	releases,
+	redirect,
+}: ReleasePageProps) {
 	const title = `Source 2 Viewer v${release.tag}`;
 	const path = `release/${release.tag}/`;
 	const published = new Date(release.publishedAt);
@@ -36,6 +42,7 @@ export default function ReleasePage({ release, releases }: ReleasePageProps) {
 		<Document
 			title={title}
 			path={path}
+			noindex={redirect}
 			themeColor="#458fff"
 			stylesheet="/static/release.css"
 			scripts={['/static/changelog.ts']}
@@ -58,6 +65,12 @@ export default function ReleasePage({ release, releases }: ReleasePageProps) {
 						content={release.publishedAt}
 					/>
 					<meta name="twitter:card" content="summary_large_image" />
+					{redirect && (
+						<>
+							<link rel="canonical" href={SITE_URL + path} />
+							<meta httpEquiv="refresh" content={`0; url=/${path}`} />
+						</>
+					)}
 				</>
 			}
 		>
@@ -69,22 +82,24 @@ export default function ReleasePage({ release, releases }: ReleasePageProps) {
 					<ReleaseTimeline releases={releases} currentTag={release.tag} />
 				</aside>
 				<main className="release-main" id="changelog">
-					<article className="release-post">
-						<header className="release-post-header">
-							<time className="release-date" dateTime={release.publishedAt}>
-								{dateFormatter.format(published)}
-							</time>
-							<h1>{title}</h1>
-							<div className="release-meta">
-								<a href={release.url}>View on GitHub</a>
-							</div>
-						</header>
-						<div
-							className="release-content"
-							dangerouslySetInnerHTML={{ __html: release.notesHtml }}
-						/>
-						<ReleaseThanks people={release.thanks} />
-					</article>
+					{!redirect && (
+						<article className="release-post">
+							<header className="release-post-header">
+								<time className="release-date" dateTime={release.publishedAt}>
+									{dateFormatter.format(published)}
+								</time>
+								<h1>{title}</h1>
+								<div className="release-meta">
+									<a href={release.url}>View on GitHub</a>
+								</div>
+							</header>
+							<div
+								className="release-content"
+								dangerouslySetInnerHTML={{ __html: release.notesHtml }}
+							/>
+							<ReleaseThanks people={release.thanks} />
+						</article>
+					)}
 				</main>
 			</div>
 			<Skybox />
@@ -93,9 +108,19 @@ export default function ReleasePage({ release, releases }: ReleasePageProps) {
 }
 
 export function routes(data: GitHubContent): PageRoute<ReleasePageProps>[] {
-	return data.releases.map((release) => ({
+	const latest = data.releases[0];
+	const pages = data.releases.map((release) => ({
 		path: `release/${release.tag}/index.html`,
 		props: { release, releases: data.releases },
 		lastModified: release.publishedAt,
 	}));
+
+	return [
+		...pages,
+		{
+			path: 'release/index.html',
+			props: { release: latest, releases: data.releases, redirect: true },
+			noindex: true,
+		},
+	];
 }

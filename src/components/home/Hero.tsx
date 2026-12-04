@@ -1,10 +1,15 @@
 import type { CliSystem } from '../../../build/github-content.ts';
+import { Chevron } from '../Chevron.tsx';
 import { HeroTitle } from '../HeroTitle.tsx';
 import { DownloadIcon } from '../DownloadIcon.tsx';
 import { GameIcons } from '../GameIcons.tsx';
+import { ReleaseNotice } from '../ReleaseNotice.tsx';
 import { CliDownloads } from './CliDownloads.tsx';
 import { ThankYouBanner } from './ThankYouBanner.tsx';
 import { InfoIcon } from '../InfoIcon.tsx';
+
+/** Shows the winget command row in the download list. */
+const WINGET_PUBLISHED = false;
 
 interface HeroProps {
 	/** Tag of the latest release. */
@@ -17,6 +22,11 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 	return (
 		<main className="hero" id="main">
 			<div className="hero-left">
+				<ReleaseNotice
+					version={version}
+					title={`v${version} is out`}
+					more="See what's new"
+				/>
 				<HeroTitle />
 				<h2>
 					Browse VPK archives, <strong>view</strong>, <strong>export</strong>,
@@ -25,63 +35,65 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 				</h2>
 				<h3>Fully open-source and reverse-engineered.</h3>
 				<div className="download">
-					<a href={downloadUrl} className="btn" id="js-download">
-						<span className="download-text">Download v{version}</span>
-						<DownloadIcon />
-					</a>
-					<div className="download-footer">
-						<a href="/dev/">Download dev build</a>
-						<span>
-							OpenGL 4.6 · Windows 11{' '}
-							<svg
-								width="14"
-								height="14"
-								viewBox="0 0 36 36"
-								aria-hidden="true"
-							>
-								<path
-									fill="currentColor"
-									d="M1 0h15c.6 0 1 .4 1 1v15c0 .6-.4 1-1 1H1a1 1 0 0 1-1-1V1c0-.6.4-1 1-1ZM19 16V1c0-.6.5-1 1-1h15c.6 0 1 .4 1 1v15c0 .5-.4 1-1 1H20a1 1 0 0 1-1-1ZM1 19h15c.6 0 1 .4 1 1v15c0 .6-.4 1-1 1H1a1 1 0 0 1-1-1V20c0-.6.4-1 1-1ZM19 35V20c0-.6.4-1 1-1h15c.6 0 1 .4 1 1v15c0 .6-.4 1-1 1H20a1 1 0 0 1-1-1Z"
-								/>
-							</svg>
+					<a
+						href={downloadUrl}
+						className="download-row download-main"
+						id="js-download"
+					>
+						<b>Download v{version}</b>
+						<span className="download-requirements">
+							OpenGL 4.6 · Windows 11
 						</span>
+						<span className="download-icon">
+							<DownloadIcon size={24} />
+						</span>
+					</a>
+					{WINGET_PUBLISHED && (
+						<div className="download-row download-command">
+							<code id="js-winget-command">
+								winget install -e --id ValveResourceFormat.Source2Viewer
+							</code>
+							<button
+								type="button"
+								className="download-icon download-copy"
+								id="js-copy-command"
+								aria-label="Copy command"
+							>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<rect x="9" y="9" width="11" height="11" rx="2" />
+									<path d="M5 15V6a2 2 0 0 1 2-2h9" />
+								</svg>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="m5 12 5 5 9-10" />
+								</svg>
+							</button>
+						</div>
+					)}
+					<div className="download-links">
+						<a className="download-row" href="/dev/">
+							<b>Dev build</b>
+							<span className="download-icon">
+								<Chevron right />
+							</span>
+						</a>
+						<button
+							type="button"
+							className="download-row"
+							popoverTarget="js-cli-popover"
+						>
+							<b>Command line</b>
+							<span className="download-icon">
+								<Chevron />
+							</span>
+						</button>
 					</div>
 				</div>
-				<a
-					className="update-banner"
-					id="js-update-banner"
-					href={`/release/${version}/`}
-					data-version={version}
-					hidden
-				>
-					v{version} released since your last visit — view changelog
-				</a>
+				<div className="cli-popover" id="js-cli-popover" popover="">
+					<CliDownloads systems={cliDownloads} />
+				</div>
 				<div className="supported">
 					<span>Supports all Source 2 games</span>
 					<GameIcons />
-				</div>
-				<button
-					type="button"
-					className="cli-trigger"
-					popoverTarget="js-cli-popover"
-				>
-					Command-line version{' '}
-					<svg
-						width="12"
-						height="12"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="3"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
-					>
-						<path d="m6 9 6 6 6-6" />
-					</svg>
-				</button>
-				<div className="cli-popover" id="js-cli-popover" popover="">
-					<CliDownloads systems={cliDownloads} />
 				</div>
 			</div>
 			<div className="hero-right">

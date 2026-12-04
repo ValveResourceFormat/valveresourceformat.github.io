@@ -2,12 +2,14 @@ import type { GitHubContent } from '../../build/github-content.ts';
 import type { PageRoute } from '../../build/pages.ts';
 import { SITE_URL } from '../../build/site.ts';
 import { BackgroundPattern } from '../components/BackgroundPattern.tsx';
+import { Chevron } from '../components/Chevron.tsx';
 import { Document } from '../components/Document.tsx';
 import { DownloadIcon } from '../components/DownloadIcon.tsx';
 import { GameIcons } from '../components/GameIcons.tsx';
 import { HeroTitle } from '../components/HeroTitle.tsx';
 import { HomeMeta } from '../components/HomeMeta.tsx';
 import { InfoIcon } from '../components/InfoIcon.tsx';
+import { ReleaseNotice } from '../components/ReleaseNotice.tsx';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { Sprite } from '../components/Sprite.tsx';
 
@@ -54,6 +56,11 @@ export default function HomeZhHans({ version, downloadUrl }: HomeZhHansProps) {
 			<BackgroundPattern />
 			<main className="hero">
 				<div className="hero-left">
+					<ReleaseNotice
+						version={version}
+						title={`v${version} 已发布`}
+						more="查看更新内容"
+					/>
 					<HeroTitle />
 					<h2>
 						浏览 VPK 档案，<strong>查看</strong>、<strong>导出</strong>和
@@ -62,26 +69,26 @@ export default function HomeZhHans({ version, downloadUrl }: HomeZhHansProps) {
 					</h2>
 					<h3>完全免费开源，基于逆向工程开发。</h3>
 					<div className="download">
-						<div className="download-warning">
+						<div className="download-row download-warning">
 							⚠️ 应用程序目前仅提供英文界面
 						</div>
-						<a href={downloadUrl} className="btn" id="js-download">
-							<span className="download-text">下载 v{version}</span>
-							<DownloadIcon />
+						<a
+							href={downloadUrl}
+							className="download-row download-main"
+							id="js-download"
+						>
+							<b>下载 v{version}</b>
+							<span className="download-icon">
+								<DownloadIcon size={24} />
+							</span>
 						</a>
-						<div className="download-footer">
-							<a href="/">前往英文版</a>
-						</div>
+						<a className="download-row" href="/">
+							<b>前往英文版</b>
+							<span className="download-icon">
+								<Chevron right />
+							</span>
+						</a>
 					</div>
-					<a
-						className="update-banner"
-						id="js-update-banner"
-						href={`/release/${version}/`}
-						data-version={version}
-						hidden
-					>
-						自您上次访问以来已发布新版本 v{version}
-					</a>
 					<div className="supported">
 						<span>支持所有 Source 2 游戏</span>
 						<GameIcons />

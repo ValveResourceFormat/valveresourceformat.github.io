@@ -2,12 +2,14 @@ import type { GitHubContent } from '../../build/github-content.ts';
 import type { PageRoute } from '../../build/pages.ts';
 import { SITE_URL } from '../../build/site.ts';
 import { BackgroundPattern } from '../components/BackgroundPattern.tsx';
+import { Chevron } from '../components/Chevron.tsx';
 import { Document } from '../components/Document.tsx';
 import { DownloadIcon } from '../components/DownloadIcon.tsx';
 import { GameIcons } from '../components/GameIcons.tsx';
 import { HeroTitle } from '../components/HeroTitle.tsx';
 import { HomeMeta } from '../components/HomeMeta.tsx';
 import { InfoIcon } from '../components/InfoIcon.tsx';
+import { ReleaseNotice } from '../components/ReleaseNotice.tsx';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { Sprite } from '../components/Sprite.tsx';
 
@@ -54,6 +56,11 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 			<BackgroundPattern />
 			<main className="hero">
 				<div className="hero-left">
+					<ReleaseNotice
+						version={version}
+						title={`Вышла v${version}`}
+						more="Что нового"
+					/>
 					<HeroTitle />
 					<h2>
 						Просматривайте VPK-архивы, <strong>открывайте</strong>,{' '}
@@ -65,26 +72,26 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 						обратной разработки.
 					</h3>
 					<div className="download">
-						<div className="download-warning">
+						<div className="download-row download-warning">
 							⚠️ Приложение пока доступно только на английском языке
 						</div>
-						<a href={downloadUrl} className="btn" id="js-download">
-							<span className="download-text">Скачать v{version}</span>
-							<DownloadIcon />
+						<a
+							href={downloadUrl}
+							className="download-row download-main"
+							id="js-download"
+						>
+							<b>Скачать v{version}</b>
+							<span className="download-icon">
+								<DownloadIcon size={24} />
+							</span>
 						</a>
-						<div className="download-footer">
-							<a href="/">Перейти на английскую версию</a>
-						</div>
+						<a className="download-row" href="/">
+							<b>Английская версия</b>
+							<span className="download-icon">
+								<Chevron right />
+							</span>
+						</a>
 					</div>
-					<a
-						className="update-banner"
-						id="js-update-banner"
-						href={`/release/${version}/`}
-						data-version={version}
-						hidden
-					>
-						С вашего последнего визита вышла версия {version}
-					</a>
 					<div className="supported">
 						<span>Поддерживает все игры на Source 2</span>
 						<GameIcons />

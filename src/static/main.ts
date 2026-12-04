@@ -4,10 +4,10 @@ import { InitSkybox } from './skybox.ts';
 const LAST_VERSION_KEY = 's2v-last-version';
 
 function CheckForUpdate() {
-	const banner = document.getElementById('js-update-banner');
-	const currentVersion = banner?.dataset.version;
+	const notice = document.getElementById('js-release-notice');
+	const currentVersion = notice?.dataset.version;
 
-	if (!banner || currentVersion === undefined) {
+	if (!notice || currentVersion === undefined) {
 		return;
 	}
 
@@ -15,10 +15,10 @@ function CheckForUpdate() {
 		const storedVersion = localStorage.getItem(LAST_VERSION_KEY);
 
 		if (storedVersion && storedVersion !== currentVersion) {
-			banner.hidden = false;
+			notice.hidden = false;
 
-			banner.addEventListener('click', () => {
-				banner.hidden = true;
+			notice.addEventListener('click', () => {
+				notice.hidden = true;
 				localStorage.setItem(LAST_VERSION_KEY, currentVersion);
 			});
 		} else {
@@ -29,11 +29,32 @@ function CheckForUpdate() {
 	}
 }
 
+function InitCopyCommand() {
+	const button = document.getElementById('js-copy-command');
+	const command = document.getElementById('js-winget-command')?.textContent;
+
+	if (!button || !command) {
+		return;
+	}
+
+	button.addEventListener('click', async () => {
+		await navigator.clipboard.writeText(command);
+
+		button.classList.add('copied');
+
+		setTimeout(() => {
+			button.classList.remove('copied');
+		}, 2000);
+	});
+}
+
 document.getElementById('js-download')?.addEventListener('click', () => {
 	document.getElementById('js-thank-you')?.classList.add('visible');
 });
 
 CheckForUpdate();
+
+InitCopyCommand();
 
 ShuffleContributors('#js-contributors');
 

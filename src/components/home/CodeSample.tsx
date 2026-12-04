@@ -5,7 +5,6 @@ const API_URL = `${SITE_URL}ValveResourceFormat/api/`;
 export function CodeSample() {
 	return (
 		<div className="code-sample">
-			<span className="hljs-language">C#</span>
 			<pre className="hljs">
 				<code>
 					<span className="hljs-comment">// Open package and read a file</span>

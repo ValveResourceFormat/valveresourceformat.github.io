@@ -49,7 +49,6 @@
 	--color-hero-glow-far: light-dark(rgb(28 100 217 / 20%), hsl(216 50% 20%));
 	--color-shadow: light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 60%));
 	--color-glow: light-dark(rgb(28 100 217 / 10%), hsl(216 60% 30% / 25%));
-	--color-pill-hover: light-dark(rgb(28 100 217 / 8%), hsl(216 50% 20% / 40%));
 	--color-contributor-hover: light-dark(
 		rgb(28 100 217 / 8%),
 		rgb(71 168 255 / 8%)
@@ -62,10 +61,8 @@
 	--color-scrollbar: light-dark(rgb(28 100 217 / 40%), rgb(71 168 255 / 50%));
 	--color-code-bg: light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 25%));
 	--color-code-text: light-dark(#1a1d21, #f8f8f2);
-	--color-code-comment: light-dark(#1c64d9, #63a1ff);
 	--color-code-builtin: light-dark(#bc4c00, #ffbc6a);
-	--color-code-string: light-dark(#0e7555, #d0ff6f);
-	--color-code-keyword: light-dark(#8250af, #dcc6e0);
+	--color-code-string: light-dark(#0e7555, #a5e8a0);
 	--accent-hover-top: light-dark(
 		color-mix(in srgb, var(--color-accent), #000 10%),
 		#fff
@@ -253,6 +250,23 @@ a {
 	color: var(--color-text);
 }
 
+/* Small filled link in a row of links */
+.cli-system a,
+.library-links a {
+	padding: 0.25rem 0.625rem;
+	background: var(--color-panel);
+	border-radius: var(--radius);
+	color: var(--color-text);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.25rem;
+	text-decoration: none;
+
+	&:hover {
+		background: var(--color-panel-border);
+	}
+}
+
 .hero {
 	position: relative;
 	/* Ends at the bottom of the first screen, where the scroll link sits */
@@ -311,20 +325,6 @@ a {
 			span {
 				flex: 0 0 4.5rem;
 				color: var(--color-text-muted);
-			}
-
-			a {
-				padding: 0.25rem 0.625rem;
-				background: var(--color-panel);
-				border-radius: var(--radius);
-				color: var(--color-text);
-				font-weight: 600;
-				line-height: 1.25rem;
-				text-decoration: none;
-
-				&:hover {
-					background: var(--color-panel-border);
-				}
 			}
 		}
 	}
@@ -788,8 +788,7 @@ a {
 	}
 }
 
-.spotlight-media img,
-.cli-screenshot img {
+.spotlight-media img {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -797,164 +796,82 @@ a {
 	outline: 1px solid var(--color-border-strong);
 }
 
-.libraries {
-	padding: var(--section-space) 0;
-	margin: 0 auto;
-	background: linear-gradient(
-		in oklch,
-		var(--color-bg) 0%,
-		var(--color-bg-raised) 15%,
-		var(--color-bg-raised) 85%,
-		var(--color-bg) 100%
-	);
-
-	.libraries-content {
-		display: flex;
-		justify-content: space-between;
-		gap: 3rem;
-
+.feature-outline.libraries {
+	.spotlights {
 		@media (max-width: 1100px) {
-			flex-direction: column;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	.library {
-		display: flex;
-		gap: 2rem;
-		margin-bottom: 3rem;
+	/* The two tiles share their rows, so the terminal and the code start level */
+	.spotlight {
+		display: grid;
+		grid-row: span 2;
+		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
+	}
 
-		&:last-child {
-			margin-bottom: 0;
-		}
+	.library-icon {
+		display: block;
+		margin-bottom: 1rem;
+	}
 
-		.library-icon {
-			padding-top: 0.25rem;
-		}
+	.feature-card {
+		color: var(--color-text-secondary);
 
-		.library-description {
-			max-width: 600px;
-			color: var(--color-text-secondary);
-
-			h3 {
-				margin: 0 0 0.25rem;
-				font-size: 1.75rem;
-				line-height: 1.2;
-				letter-spacing: -0.02em;
-				word-break: break-all;
-				color: var(--color-text);
-			}
-
-			p {
-				margin: 0;
-				margin-bottom: 0.7rem;
-				text-wrap: pretty;
-			}
-
-			.library-links {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 5px;
-				margin-bottom: 0.5rem;
-
-				a {
-					border: 1px solid var(--color-border-strong);
-					border-radius: 3rem;
-					padding: 0 0.6rem;
-					font-size: 0.9rem;
-					text-decoration: none;
-					transition:
-						background 0.2s,
-						border-color 0.2s;
-
-					&:hover {
-						background: var(--color-pill-hover);
-						border-color: currentColor;
-					}
-				}
-			}
-		}
-
-		@media (max-width: 840px) {
-			gap: 1rem;
-
-			.library-description h3 {
-				font-size: 1.2rem;
-			}
-
-			.library-icon {
-				padding-top: 0;
-			}
+		p {
+			margin: 0;
+			text-wrap: pretty;
 		}
 	}
 
-	.library-code {
+	.library-links {
 		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-		min-width: 0;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin: 0.75rem 0;
+	}
 
-		.cli-screenshot {
-			margin: 0;
+	/* Code block that runs to the right and bottom edges of the tile */
+	.code-sample {
+		padding: 1.25rem 0 1.25rem 1.5rem;
+		background: var(--color-code-bg);
+		border-radius: var(--radius-lg) 0 0 0;
+		outline: 1px solid var(--color-border-strong);
+	}
 
-			img {
-				box-shadow: 0 24px 60px -20px var(--color-shadow);
-			}
+	/* Taller than the 520px terminal screenshot, the code leaves a gap under it */
+	.hljs {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--color-code-text);
+		overflow-x: auto;
+		scrollbar-width: thin;
 
-			figcaption {
-				margin-top: 0.5rem;
-				font-size: 0.85rem;
-				color: var(--color-text-muted);
-			}
+		code {
+			font: inherit;
 		}
 
-		.code-sample {
-			position: relative;
+		.hljs-comment {
+			color: var(--color-text-muted);
 		}
 
-		.hljs {
-			margin: 0;
-			font-family: var(--font-mono);
-			background: var(--color-code-bg);
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius-lg);
-			color: var(--color-code-text);
-			display: block;
-			padding: clamp(1rem, 3vw, 2rem);
-			overflow-x: auto;
-			scrollbar-width: thin;
-
-			.hljs-comment {
-				color: var(--color-code-comment);
-				font-weight: bold;
-			}
-
-			.hljs-built_in {
-				color: var(--color-code-builtin);
-			}
-
-			a.hljs-built_in {
-				text-decoration: underline;
-			}
-
-			.hljs-string {
-				color: var(--color-code-string);
-			}
-
-			.hljs-keyword {
-				color: var(--color-code-keyword);
-			}
+		.hljs-built_in {
+			color: var(--color-code-builtin);
 		}
 
-		.hljs-language {
-			background: var(--color-bg-raised);
-			border: 1px solid var(--color-border);
-			border-radius: 1rem;
-			padding: 0.1rem 0.9rem;
-			font-size: 0.85rem;
-			position: absolute;
-			top: -0.75rem;
-			right: 1rem;
-			z-index: 1;
+		a.hljs-built_in {
+			text-decoration: underline;
+		}
+
+		.hljs-string {
+			color: var(--color-code-string);
+		}
+
+		.hljs-keyword {
+			color: var(--color-accent);
 		}
 	}
 }

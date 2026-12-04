@@ -2,8 +2,10 @@ import type { GitHubContent } from '../../build/github-content.ts';
 import type { PageRoute } from '../../build/pages.ts';
 import { REPO_URL, SITE_URL } from '../../build/site.ts';
 import { BackgroundPattern } from '../components/BackgroundPattern.tsx';
+import { Chevron } from '../components/Chevron.tsx';
 import { Document } from '../components/Document.tsx';
 import { DownloadIcon } from '../components/DownloadIcon.tsx';
+import { HeroTitle } from '../components/HeroTitle.tsx';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { Sprite } from '../components/Sprite.tsx';
 
@@ -28,7 +30,7 @@ export default function Dev({ version }: DevProps) {
 			scripts={['/static/dev.ts']}
 			head={
 				<>
-					<link rel="preconnect" href="https://update.s2v.app" />
+					<link rel="preconnect" href="https://update.s2v.app" crossOrigin="" />
 					<meta name="description" content={DESCRIPTION} />
 					<meta property="og:description" content={DESCRIPTION} />
 					<meta property="og:url" content={PAGE_URL} />
@@ -48,43 +50,52 @@ export default function Dev({ version }: DevProps) {
 			<BackgroundPattern />
 			<div className="border-v"></div>
 			<main>
-				<div className="card">
-					<h1>
-						<svg aria-hidden="true">
-							<use href="#s2v-logo" />
-						</svg>
-						SOURCE 2 VIEWER
+				<div className="hero-left">
+					<HeroTitle>
 						<span className="badge">Dev</span>
-					</h1>
-					<p>
+					</HeroTitle>
+					<h2>
 						Dev builds are automatically compiled from the latest commit and
 						include features and fixes not yet in an official release.
-					</p>
-					<p>
+					</h2>
+					<h3>
 						Before{' '}
 						<a href={`${REPO_URL}/issues/new?template=bug_report.yml`}>
 							reporting a bug or issue
 						</a>
 						, always try the latest dev build first as it may already be fixed.
-					</p>
-					<p className="warning">
+					</h3>
+					<p className="dev-warning">
 						Dev builds may be unstable or contain incomplete features.
 					</p>
-					<a
-						id="js-download"
-						className="btn"
-						href={BUILD_HISTORY_URL}
-						rel="nofollow"
-					>
-						<DownloadIcon size={24} />
-						Download Dev Build
-					</a>
-					<div className="build-info">
-						<a id="js-build-number" href={BUILD_HISTORY_URL}>
-							…
+					<div className="download">
+						<a
+							id="js-download"
+							className="download-row download-main"
+							href={BUILD_HISTORY_URL}
+							rel="nofollow"
+						>
+							<b>Download dev build</b>
+							<span className="download-icon">
+								<DownloadIcon size={24} />
+							</span>
 						</a>
-						<br />
-						<span id="js-build-title">…</span>
+						<a
+							id="js-build-link"
+							className="download-row"
+							href={BUILD_HISTORY_URL}
+						>
+							<span className="download-build">
+								<b id="js-build-number">…</b>
+								<span id="js-build-date"></span>
+								<span className="download-build-title" id="js-build-title">
+									…
+								</span>
+							</span>
+							<span className="download-icon">
+								<Chevron right />
+							</span>
+						</a>
 					</div>
 				</div>
 			</main>

@@ -1,21 +1,11 @@
 @import "./style.css";
 
-:root {
-	--color-dev-text: light-dark(#4b5260, rgb(255 255 255 / 70%));
-	--color-dev-badge: light-dark(#8a5a00, rgb(255 200 100));
-	--color-dev-warning: light-dark(#8a5a00, rgb(255 200 100 / 70%));
-	--color-dev-info: light-dark(#5f6672, rgb(255 255 255 / 40%));
-	--color-dev-info-link: light-dark(#4b5260, rgb(255 255 255 / 50%));
-	--color-dev-button: light-dark(#1c64d9, #458fff);
-}
-
 main {
 	display: flex;
-	align-items: center;
+	flex-direction: column;
 	justify-content: center;
 	min-height: calc(100vh - var(--header-height));
-	font-size: 18px;
-	line-height: 1.6;
+	padding: 2rem;
 }
 
 .border-v {
@@ -34,16 +24,6 @@ main {
 	pointer-events: none;
 }
 
-@media (min-width: 900px) {
-	main {
-		padding-left: var(--sidebar-width);
-	}
-
-	.border-v {
-		left: calc(var(--sidebar-width) - 6px);
-	}
-}
-
 .under-construction {
 	position: fixed;
 	bottom: 16px;
@@ -52,78 +32,66 @@ main {
 	image-rendering: pixelated;
 }
 
-.card {
-	max-width: 560px;
-	padding: 0 1.5rem;
-}
-
-h1 {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: 2rem;
-	font-weight: 700;
-	margin: 0 0 1.5rem;
-}
-
-h1 svg {
-	width: 42px;
-	height: 42px;
-	flex-shrink: 0;
-}
-
 .badge {
+	margin-left: 0.75rem;
+	padding: 0 0.45em;
 	font-size: 1rem;
 	font-weight: 600;
-	text-transform: uppercase;
+	line-height: 1.5;
 	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	vertical-align: middle;
+	color: light-dark(#8a5a00, rgb(255 200 100));
 	background: rgb(255 170 0 / 15%);
-	color: var(--color-dev-badge);
 	border: 1px solid rgb(255 170 0 / 25%);
 	border-radius: 4px;
-	padding: 0em 0.45em;
 }
 
-p {
-	color: var(--color-dev-text);
-	margin: 0 0 0.75rem;
+.dev-warning {
+	margin: 0.75rem 0 0;
+	font-size: 0.95rem;
+	color: light-dark(#8a5a00, rgb(255 200 100 / 70%));
 }
 
-.warning {
-	color: var(--color-dev-warning);
-	font-size: 0.9375rem;
-	margin-bottom: 2rem;
+/* Keeps the title and the badge on one line on phones */
+@media (max-width: 500px) {
+	.hero-left h1 {
+		font-size: 1.5rem;
+	}
+
+	.badge {
+		margin-left: 0.5rem;
+		font-size: 0.75rem;
+	}
 }
 
-.btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.75rem 2rem;
-	background: var(--color-dev-button);
-	color: #fff;
-	text-decoration: none;
-	border-radius: 8px;
-	font-size: 1.1875rem;
-	font-weight: 600;
-	transition: background 0.15s;
-}
+/* Build number and age above the commit title */
+.download-build {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.5rem;
+	align-items: baseline;
+	padding-block: 0.625rem;
 
-.btn:hover {
-	background: var(--color-accent-strong);
-}
+	span {
+		font-size: 0.8125rem;
+		line-height: 1.25rem;
+		color: var(--color-text-muted);
+	}
 
-.build-info {
-	color: var(--color-dev-info);
-	font-size: 0.875rem;
-	margin-top: 1rem;
-	line-height: 1.7;
-}
+	/* A fixed number of lines, so the row keeps its height when the text loads */
+	.download-build-title {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 1;
+		grid-column: 1 / -1;
+		height: 1.25rem;
+		overflow: hidden;
+		overflow-wrap: anywhere;
 
-.build-info a {
-	color: var(--color-dev-info-link);
-}
-
-.build-info a:hover {
-	color: var(--color-text);
+		@media (max-width: 500px) {
+			-webkit-line-clamp: 2;
+			height: 2.5rem;
+		}
+	}
 }

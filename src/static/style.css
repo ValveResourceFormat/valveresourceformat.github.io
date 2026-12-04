@@ -86,6 +86,8 @@
 	);
 	--header-height: 64px;
 	--sidebar-width: 256px;
+	/* Left inset of the content of a download row */
+	--download-inset: 1.5rem;
 	--radius: 8px;
 	--radius-lg: 12px;
 	--section-space: clamp(4rem, 8vw, 7rem);
@@ -200,7 +202,8 @@ a {
 	position: absolute;
 	pointer-events: none;
 	width: 100%;
-	height: 100%;
+	/* Starts under the header, so the viewport height would overflow a short page */
+	height: calc(100% - var(--header-height));
 	stroke: var(--color-grid);
 	mask-image: radial-gradient(60% 80% at top center, #fff, transparent);
 	z-index: -1;
@@ -258,202 +261,6 @@ a {
 	gap: 6rem;
 	margin: 0 2rem;
 
-	/* Left inset of the content of a download row */
-	--download-inset: 1.5rem;
-
-	.download {
-		anchor-name: --download;
-		max-width: 500px;
-		margin-top: 2.5rem;
-		background: var(--color-panel);
-		border-radius: 1rem;
-		overflow: hidden;
-
-		> * + * {
-			border-top: 1px solid var(--color-panel-border);
-		}
-
-		.download-row {
-			/* Background of a link or button row under the pointer */
-			--download-hover: var(--color-surface-hover);
-			display: flex;
-			align-items: center;
-			gap: 0.75rem;
-			min-height: 3.5rem;
-			padding: 0 1.25rem 0 var(--download-inset);
-			color: var(--color-text);
-			text-decoration: none;
-
-			/* Pushes what follows the label to the right edge */
-			> :first-child {
-				margin-right: auto;
-			}
-
-			b {
-				font-size: 0.9375rem;
-				font-weight: 600;
-				line-height: 1.25rem;
-				white-space: nowrap;
-			}
-
-			.chevron {
-				width: 1rem;
-				height: 1rem;
-				color: var(--color-text-muted);
-			}
-
-			&:focus-visible {
-				outline-offset: -2px;
-			}
-		}
-
-		button.download-row {
-			width: 100%;
-			font: inherit;
-			text-align: left;
-			background: none;
-			border: none;
-			cursor: pointer;
-		}
-
-		:is(a, button).download-row:hover {
-			background: var(--download-hover);
-
-			.chevron {
-				color: var(--color-text);
-			}
-		}
-
-		/* Box that centres every trailing icon on one vertical axis */
-		.download-icon {
-			display: grid;
-			flex: none;
-			place-items: center;
-			width: 1.75rem;
-			height: 1.75rem;
-		}
-
-		.download-main {
-			--download-hover: var(--accent-gradient-hover);
-			min-height: 4.5rem;
-			background: var(--accent-gradient);
-			color: var(--color-on-accent);
-
-			b {
-				font-size: 1.375rem;
-				font-weight: 700;
-				line-height: 1.75rem;
-				letter-spacing: -0.01em;
-			}
-
-			&:focus-visible {
-				outline-color: var(--color-on-accent);
-				outline-offset: -4px;
-			}
-		}
-
-		.download-requirements {
-			font-size: 0.8125rem;
-			font-weight: 600;
-			line-height: 1rem;
-			opacity: 0.7;
-			white-space: nowrap;
-		}
-
-		.download-warning {
-			padding-block: 0.5rem;
-			font-size: 0.8125rem;
-			line-height: 1.25rem;
-			color: var(--color-warning);
-		}
-
-		.download-command {
-			padding-block: 0.5rem;
-			background: var(--color-code-bg);
-
-			/* Wraps at a space when the font is too wide for one line */
-			code {
-				font-family: var(--font-mono);
-				font-size: 0.75rem;
-				line-height: 1.25rem;
-				color: var(--color-code-text);
-				overflow-wrap: anywhere;
-
-				&::before {
-					content: "> ";
-					color: var(--color-text-muted);
-				}
-			}
-		}
-
-		.download-copy {
-			padding: 0;
-			background: var(--color-panel);
-			border: none;
-			border-radius: var(--radius);
-			color: var(--color-text-secondary);
-			cursor: pointer;
-
-			svg {
-				width: 0.875rem;
-				height: 0.875rem;
-				fill: none;
-				stroke: currentColor;
-				stroke-width: 2;
-				stroke-linecap: round;
-				stroke-linejoin: round;
-			}
-
-			/* The second icon is the check mark shown after copying */
-			&.copied svg:first-child,
-			&:not(.copied) svg + svg {
-				display: none;
-			}
-
-			&:hover {
-				background: var(--color-panel-border);
-				color: var(--color-text);
-			}
-		}
-
-		.download-links {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-
-			> :first-child {
-				border-right: 1px solid var(--color-panel-border);
-			}
-		}
-
-		@media (max-width: 500px) {
-			/* The requirements drop under the download label */
-			.download-main {
-				display: grid;
-				grid-template-columns: 1fr auto;
-				align-content: center;
-				row-gap: 0.125rem;
-
-				.download-requirements {
-					grid-row: 2;
-				}
-
-				.download-icon {
-					grid-row: 1 / span 2;
-					grid-column: 2;
-				}
-			}
-
-			.download-links {
-				grid-template-columns: 1fr;
-
-				> :first-child {
-					border-right: none;
-					border-bottom: 1px solid var(--color-panel-border);
-				}
-			}
-		}
-	}
-
 	.cli-popover {
 		position-anchor: --download;
 		inset: auto;
@@ -495,117 +302,6 @@ a {
 
 				&:hover {
 					background: var(--color-panel-border);
-				}
-			}
-		}
-	}
-
-	.hero-left {
-		position: relative;
-		font-size: 1.5rem;
-		max-width: 500px;
-		display: flex;
-		flex-direction: column;
-		align-self: center;
-		flex-shrink: 0;
-
-		h1 {
-			font-size: 3rem;
-			font-weight: 800;
-			line-height: 1.1;
-			letter-spacing: -0.03em;
-			margin: 0 0 1.5rem;
-
-			.main-logo {
-				vertical-align: middle;
-				margin-right: 0.25rem;
-			}
-		}
-
-		h2 {
-			font-size: 1.1rem;
-			font-weight: normal;
-			line-height: 1.5;
-			margin: 0 0 0.75rem;
-			max-width: 28em;
-			color: var(--color-hero-lead);
-
-			strong {
-				font-weight: 600;
-				color: var(--color-hero-lead-strong);
-			}
-		}
-
-		h3 {
-			font-size: 0.95rem;
-			font-weight: normal;
-			color: var(--color-text-muted);
-			margin: 0;
-		}
-
-		/* Sits above the title, out of the flow of the column */
-		.release-notice {
-			position: absolute;
-			bottom: calc(100% + 1.25rem);
-			left: 0;
-			display: flex;
-			align-items: center;
-			gap: 0.625rem;
-			height: 2rem;
-			padding: 0 0.625rem 0 0.75rem;
-			background: color-mix(in srgb, var(--color-accent) 15%, transparent);
-			border-radius: var(--radius);
-			font-size: 0.875rem;
-			line-height: 1;
-			color: var(--color-text);
-			text-decoration: none;
-			white-space: nowrap;
-			transition:
-				opacity 200ms var(--ease-out),
-				visibility 200ms;
-
-			span {
-				display: flex;
-				align-items: center;
-				gap: 0.125rem;
-				color: var(--color-accent);
-			}
-
-			.chevron {
-				width: 0.875rem;
-				height: 0.875rem;
-			}
-
-			&:hover {
-				background: color-mix(in srgb, var(--color-accent) 25%, transparent);
-			}
-
-			&[hidden] {
-				display: flex;
-				visibility: hidden;
-				opacity: 0;
-			}
-		}
-
-		.supported {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.25rem 0.75rem;
-			margin-top: 1.25rem;
-			padding-left: var(--download-inset);
-			font-size: 0.8125rem;
-			line-height: 1.5rem;
-			color: var(--color-text-muted);
-			white-space: nowrap;
-
-			.game-icons {
-				display: flex;
-				gap: 0.25rem;
-
-				a {
-					text-decoration: none;
-					display: flex;
 				}
 			}
 		}
@@ -752,16 +448,316 @@ a {
 			max-width: 100%;
 		}
 	}
+}
 
-	@media (max-width: 500px) {
-		.hero-left h1 {
-			font-size: 1.75rem;
+.download {
+	anchor-name: --download;
+	max-width: 500px;
+	margin-top: 2.5rem;
+	background: var(--color-panel);
+	border-radius: 1rem;
+	overflow: hidden;
+
+	> * + * {
+		border-top: 1px solid var(--color-panel-border);
+	}
+
+	.download-row {
+		/* Background of a link or button row under the pointer */
+		--download-hover: var(--color-surface-hover);
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 3.5rem;
+		padding: 0 1.25rem 0 var(--download-inset);
+		color: var(--color-text);
+		text-decoration: none;
+
+		/* Pushes what follows the label to the right edge */
+		> :first-child {
+			margin-right: auto;
+		}
+
+		b {
+			font-size: 0.9375rem;
+			font-weight: 600;
+			line-height: 1.25rem;
+			white-space: nowrap;
+		}
+
+		.chevron {
+			width: 1rem;
+			height: 1rem;
+			color: var(--color-text-muted);
+		}
+
+		&:focus-visible {
+			outline-offset: -2px;
 		}
 	}
 
-	@media (max-width: 360px) {
-		.hero-left h1 {
+	button.download-row {
+		width: 100%;
+		font: inherit;
+		text-align: left;
+		background: none;
+		border: none;
+		cursor: pointer;
+	}
+
+	:is(a, button).download-row:hover {
+		background: var(--download-hover);
+
+		.chevron {
+			color: var(--color-text);
+		}
+	}
+
+	/* Box that centres every trailing icon on one vertical axis */
+	.download-icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.download-main {
+		--download-hover: var(--accent-gradient-hover);
+		min-height: 4.5rem;
+		background: var(--accent-gradient);
+		color: var(--color-on-accent);
+
+		b {
+			font-size: 1.375rem;
+			font-weight: 700;
+			line-height: 1.75rem;
+			letter-spacing: -0.01em;
+		}
+
+		&:focus-visible {
+			outline-color: var(--color-on-accent);
+			outline-offset: -4px;
+		}
+	}
+
+	.download-requirements {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1rem;
+		opacity: 0.7;
+		white-space: nowrap;
+	}
+
+	.download-warning {
+		padding-block: 0.5rem;
+		font-size: 0.8125rem;
+		line-height: 1.25rem;
+		color: var(--color-warning);
+	}
+
+	.download-command {
+		padding-block: 0.5rem;
+		background: var(--color-code-bg);
+
+		/* Wraps at a space when the font is too wide for one line */
+		code {
+			font-family: var(--font-mono);
+			font-size: 0.75rem;
+			line-height: 1.25rem;
+			color: var(--color-code-text);
+			overflow-wrap: anywhere;
+
+			&::before {
+				content: "> ";
+				color: var(--color-text-muted);
+			}
+		}
+	}
+
+	.download-copy {
+		padding: 0;
+		background: var(--color-panel);
+		border: none;
+		border-radius: var(--radius);
+		color: var(--color-text-secondary);
+		cursor: pointer;
+
+		svg {
+			width: 0.875rem;
+			height: 0.875rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		/* The second icon is the check mark shown after copying */
+		&.copied svg:first-child,
+		&:not(.copied) svg + svg {
+			display: none;
+		}
+
+		&:hover {
+			background: var(--color-panel-border);
+			color: var(--color-text);
+		}
+	}
+
+	.download-links {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+
+		> :first-child {
+			border-right: 1px solid var(--color-panel-border);
+		}
+	}
+
+	@media (max-width: 500px) {
+		/* The requirements drop under the download label */
+		.download-main {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			align-content: center;
+			row-gap: 0.125rem;
+
+			.download-requirements {
+				grid-row: 2;
+			}
+
+			.download-icon {
+				grid-row: 1 / span 2;
+				grid-column: 2;
+			}
+		}
+
+		.download-links {
+			grid-template-columns: 1fr;
+
+			> :first-child {
+				border-right: none;
+				border-bottom: 1px solid var(--color-panel-border);
+			}
+		}
+	}
+}
+
+.hero-left {
+	position: relative;
+	font-size: 1.5rem;
+	max-width: 500px;
+	display: flex;
+	flex-direction: column;
+	align-self: center;
+	flex-shrink: 0;
+
+	h1 {
+		font-size: 3rem;
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		margin: 0 0 1.5rem;
+
+		.main-logo {
+			vertical-align: middle;
+			margin-right: 0.25rem;
+		}
+
+		@media (max-width: 500px) {
+			font-size: 1.75rem;
+		}
+
+		@media (max-width: 360px) {
 			font-size: 1.4rem;
+		}
+	}
+
+	h2 {
+		font-size: 1.1rem;
+		font-weight: normal;
+		line-height: 1.5;
+		margin: 0 0 0.75rem;
+		max-width: 28em;
+		color: var(--color-hero-lead);
+
+		strong {
+			font-weight: 600;
+			color: var(--color-hero-lead-strong);
+		}
+	}
+
+	h3 {
+		font-size: 0.95rem;
+		font-weight: normal;
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+
+	/* Sits above the title, out of the flow of the column */
+	.release-notice {
+		position: absolute;
+		bottom: calc(100% + 1.25rem);
+		left: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		height: 2rem;
+		padding: 0 0.625rem 0 0.75rem;
+		background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+		border-radius: var(--radius);
+		font-size: 0.875rem;
+		line-height: 1;
+		color: var(--color-text);
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			opacity 200ms var(--ease-out),
+			visibility 200ms;
+
+		span {
+			display: flex;
+			align-items: center;
+			gap: 0.125rem;
+			color: var(--color-accent);
+		}
+
+		.chevron {
+			width: 0.875rem;
+			height: 0.875rem;
+		}
+
+		&:hover {
+			background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+		}
+
+		&[hidden] {
+			display: flex;
+			visibility: hidden;
+			opacity: 0;
+		}
+	}
+
+	.supported {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+		margin-top: 1.25rem;
+		padding-left: var(--download-inset);
+		font-size: 0.8125rem;
+		line-height: 1.5rem;
+		color: var(--color-text-muted);
+		white-space: nowrap;
+
+		.game-icons {
+			display: flex;
+			gap: 0.25rem;
+
+			a {
+				text-decoration: none;
+				display: flex;
+			}
 		}
 	}
 }

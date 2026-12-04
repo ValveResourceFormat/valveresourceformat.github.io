@@ -6,7 +6,6 @@ import type {
 import type { PageRoute } from '../../build/pages.ts';
 import { DISCORD_URL, REPO_URL, SITE_URL } from '../../build/site.ts';
 import { BackgroundPattern } from '../components/BackgroundPattern.tsx';
-import { Contributor } from '../components/Contributor.tsx';
 import { Document } from '../components/Document.tsx';
 import { Features } from '../components/home/Features.tsx';
 import { Hero } from '../components/home/Hero.tsx';
@@ -203,25 +202,33 @@ export default function Home({
 			<Features />
 			<Libraries />
 			<div className="container" id="contributors">
-				<div className="section-head">
-					<h2>Made possible by amazing people</h2>
-					<p className="section-lead">
-						Source 2 Viewer is open-source and built by volunteers. Every
-						contribution helps make it better for everyone.
-					</p>
+				<div className="wordmark" aria-hidden="true">
+					Source 2 Viewer
 				</div>
 				<div className="contributor-list" id="js-contributors">
 					{contributors.map((person) => (
-						<Contributor key={person.login} person={person} />
+						<a
+							key={person.login}
+							href={person.url}
+							target="_blank"
+							rel="noopener"
+							title={person.login}
+						>
+							<img
+								src={person.avatar}
+								alt={person.login}
+								width="44"
+								height="44"
+								loading="lazy"
+							/>
+						</a>
 					))}
 				</div>
 			</div>
 			<footer className="footer">
 				<div className="container">
-					Source 2 Viewer is also known as S2V, Source2Viewer, and VRF
-					(ValveResourceFormat). This project is not affiliated with Valve
-					Corporation. Source is a trademark and/or registered trademark of
-					Valve Corporation.
+					This project is not affiliated with Valve Corporation. Source is a
+					trademark and/or registered trademark of Valve Corporation.
 				</div>
 			</footer>
 			<Skybox />

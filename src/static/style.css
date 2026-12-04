@@ -904,10 +904,45 @@ a {
 }
 
 #contributors {
-	padding-block: var(--section-space);
+	container-type: inline-size;
+	padding-block: 3rem 4rem;
 
+	/* Site name spanning the container, fading out towards the avatars */
+	.wordmark {
+		font-size: 13.9cqi;
+		font-weight: 800;
+		line-height: 0.9;
+		letter-spacing: -0.05em;
+		white-space: nowrap;
+		text-align: center;
+		color: transparent;
+		background: linear-gradient(
+			color-mix(in srgb, var(--color-text) 24%, transparent),
+			transparent 95%
+		);
+		background-clip: text;
+		user-select: none;
+	}
+
+	/* Avatars overlap the bottom of the wordmark */
 	.contributor-list {
-		min-height: 200px;
+		max-width: 58rem;
+		margin: clamp(-2.25rem, -2vw, -0.75rem) auto 0;
+
+		a {
+			display: flex;
+			border-radius: 50%;
+		}
+
+		img {
+			border-radius: 50%;
+			outline: 3px solid var(--color-bg);
+		}
+
+		a:hover img {
+			outline: 2px solid var(--color-accent);
+			outline-offset: 2px;
+		}
 	}
 }
 
@@ -955,10 +990,17 @@ a {
 .footer {
 	padding: 2.5rem 0;
 	border-top: 1px solid var(--color-border);
-	font-size: 0.9rem;
-	line-height: 1.75;
+	font-size: 0.8125rem;
+	line-height: 1.7;
 	color: var(--color-text-muted);
 	text-align: center;
+	text-wrap: pretty;
+
+	/* The contributors block has its own bottom padding and takes no rule */
+	#contributors + & {
+		padding-top: 0;
+		border-top: 0;
+	}
 }
 
 .skybox {

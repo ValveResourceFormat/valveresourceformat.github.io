@@ -21,6 +21,10 @@ npm test
 - URLs in components are root-absolute (`/static/...`).
 - GitHub data, the media cache and the page renderer are in `build`.
 
+# Shared with the other sites
+
+The docs (in the ValveResourceFormat repo) and Schema Explorer (the SchemaExplorer repo) share this site's header, colours, font, logo and theme toggle. Make a change to any of these in all three.
+
 # Translation guidelines
 
 The localized pages `src/pages/HomeRu.tsx` and `src/pages/HomeZhHans.tsx` are based on `src/pages/Home.tsx`.

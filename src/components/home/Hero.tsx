@@ -112,6 +112,9 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 					by Angel, created by decompiling with S2V
 				</div>
 			</div>
+			<a className="hero-scroll" href="#features" aria-label="Scroll down">
+				<Chevron />
+			</a>
 		</main>
 	);
 }

@@ -112,8 +112,15 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 						автор Angel, создано с помощью декомпиляции S2V
 					</div>
 				</div>
+				<a
+					className="hero-scroll"
+					href="#screenshots"
+					aria-label="Прокрутить вниз"
+				>
+					<Chevron />
+				</a>
 			</main>
-			<div className="container screenshots">
+			<div className="container screenshots" id="screenshots">
 				<img
 					src="/static/screen_map.png"
 					alt="Скриншот 3D-рендера с моделью игрока Counter-Strike 2 на сетке"

@@ -254,12 +254,34 @@ a {
 }
 
 .hero {
-	min-height: max(900px, 100vh);
+	position: relative;
+	/* Ends at the bottom of the first screen, where the scroll link sits */
+	min-height: max(700px, 100svh - var(--header-height));
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 6rem;
 	margin: 0 2rem;
+	padding-bottom: 3.5rem;
+
+	.hero-scroll {
+		position: absolute;
+		bottom: 1rem;
+		left: 50%;
+		translate: -50%;
+		display: flex;
+		padding: 0.5rem;
+		color: var(--color-text-muted);
+
+		.chevron {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+
+		&:hover {
+			color: var(--color-text);
+		}
+	}
 
 	.cli-popover {
 		position-anchor: --download;
@@ -431,7 +453,11 @@ a {
 	@media (max-width: 1300px) {
 		gap: 4rem;
 		flex-direction: column;
-		padding-top: 8rem;
+		padding: 8rem 0 0;
+
+		.hero-scroll {
+			display: none;
+		}
 
 		.hero-left {
 			width: 100%;

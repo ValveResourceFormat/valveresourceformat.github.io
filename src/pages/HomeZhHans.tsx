@@ -109,8 +109,11 @@ export default function HomeZhHans({ version, downloadUrl }: HomeZhHansProps) {
 						作者 Angel，使用 S2V 反编译创建
 					</div>
 				</div>
+				<a className="hero-scroll" href="#screenshots" aria-label="向下滚动">
+					<Chevron />
+				</a>
 			</main>
-			<div className="container screenshots">
+			<div className="container screenshots" id="screenshots">
 				<img
 					src="/static/screen_map.png"
 					alt="3D 渲染器截图，展示网格上的 Counter-Strike 2 玩家模型"

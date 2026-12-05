@@ -202,24 +202,36 @@ def class_and_title(hwnd):
 	return cls.value, title.value
 
 
+def border_thickness(hwnd):
+	"""Width in pixels of the border DWM draws inside the visible frame (DWMWA_VISIBLE_FRAME_BORDER_THICKNESS)."""
+	thickness = W.UINT()
+	dwmapi.DwmGetWindowAttribute(hwnd, 37, ctypes.byref(thickness), ctypes.sizeof(thickness))
+	return thickness.value
+
+
 def park(hwnd, width, height):
-	"""Gives the window a visible frame of width x height below the desktop, without activating it."""
+	"""Gives the window width x height inside its border, below the desktop, without activating it."""
 	x, y = park_origin()
+	border = border_thickness(hwnd)
+	# The border runs along the left, right and bottom edges. The title bar covers the top edge.
+	frame = (width + 2 * border, height + border)
 	for _ in range(5):
 		outer, visible = window_rect(hwnd), visible_rect(hwnd)
 		dw = (outer[2] - outer[0]) - (visible[2] - visible[0])
 		dh = (outer[3] - outer[1]) - (visible[3] - visible[1])
-		user32.SetWindowPos(hwnd, None, x, y, width + dw, height + dh, SWP_NOZORDER | SWP_NOACTIVATE)
+		user32.SetWindowPos(hwnd, None, x, y, frame[0] + dw, frame[1] + dh, SWP_NOZORDER | SWP_NOACTIVATE)
 		time.sleep(0.3)
 		visible = visible_rect(hwnd)
-		if (visible[2] - visible[0], visible[3] - visible[1]) == (width, height):
+		if (visible[2] - visible[0], visible[3] - visible[1]) == frame:
 			return
 	raise KitError(f"Could not size the window to {width}x{height}.")
 
 
 def print_window(hwnd):
-	"""The window as DWM composes it (PrintWindow with PW_RENDERFULLCONTENT), cropped to its visible frame, as RGB."""
+	"""The window as DWM composes it (PrintWindow with PW_RENDERFULLCONTENT), without its border, as RGB.
+	PrintWindow leaves the border black."""
 	outer, visible = window_rect(hwnd), visible_rect(hwnd)
+	border = border_thickness(hwnd)
 	w, h = outer[2] - outer[0], outer[3] - outer[1]
 	screen = user32.GetDC(None)
 	memory = gdi32.CreateCompatibleDC(screen)
@@ -238,7 +250,8 @@ def print_window(hwnd):
 		user32.ReleaseDC(None, screen)
 	image = np.frombuffer(data, np.uint8).reshape(h, w, 4)
 	x0, y0 = visible[0] - outer[0], visible[1] - outer[1]
-	return np.ascontiguousarray(image[y0:y0 + visible[3] - visible[1], x0:x0 + visible[2] - visible[0], 2::-1])
+	x1, y1 = x0 + visible[2] - visible[0], y0 + visible[3] - visible[1]
+	return np.ascontiguousarray(image[y0:y1 - border, x0 + border:x1 - border, 2::-1])
 
 
 def list_scroll_range(hwnd):

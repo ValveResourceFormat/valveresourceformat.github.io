@@ -53,17 +53,21 @@ def run_actions(viewer, tab, actions, cameras=None):
 			viewer.call("fire_input", tab=tab, **arguments)
 		if "eval" in action:
 			viewer.eval(snippet(action["eval"], **action.get("with", {})), tab=tab)
-		if "clip_brushes" in action:
-			show_clip_brushes(viewer, tab, action["clip_brushes"])
+		if "tool_brushes" in action:
+			show_tool_brushes(viewer, tab, action["tool_brushes"])
 
 
-def show_clip_brushes(viewer, tab, on):
-	"""Show Tools with only the Clip group of the Tool Brushes vis group, or neither."""
+def show_tool_brushes(viewer, tab, groups):
+	"""Show Tools with only these groups of the Tool Brushes vis group, or neither for no groups."""
+	on = len(groups) > 0
 	changes = [{"name": "Show Tools", "value": on}, {"name": "Auto Vis Groups", "item": "Tool Brushes", "value": on}]
 	if on:
 		controls = viewer.call("list_controls", tab=tab, items=True)
 		items = next(c for g in controls for c in g["controls"] if c.get("name") == "Auto Vis Groups")["items"]
-		changes += [{"name": "Auto Vis Groups", "item": i, "value": False} for i in items if len(i.split("/")) == 2 and i.split("/")[1] != "Clip"]
+		for item in items:
+			path = item.split("/")
+			if len(path) == 2 and path[1] not in groups:
+				changes.append({"name": "Auto Vis Groups", "item": item, "value": False})
 	viewer.call("set_controls", tab=tab, changes=changes)
 
 
@@ -538,32 +542,56 @@ def keep_drawing(viewer, tab, on):
 
 
 def tab_cameras(spec):
-	"""One camera per frame of a tab: a constant-speed sideways move from -travel/2 to +travel/2 with the look-at point fixed."""
-	n = spec["frames"]
-	return [sideways(spec["camera"], spec["travel"] * (i / (n - 1) - 0.5)) for i in range(n)]
+	"""One camera per frame of a tab: a slide forward from the camera position at the tab's speed in units per second, with fixed angles."""
+	camera = spec["camera"]
+	pitch = math.radians(camera["angles"][0])
+	yaw = math.radians(camera["angles"][1])
+	direction = [math.cos(pitch) * math.cos(yaw), math.cos(pitch) * math.sin(yaw), -math.sin(pitch)]
+	cameras = []
+	for i in range(spec["frames"]):
+		distance = spec["speed"] * i / FPS
+		position = [camera["position"][axis] + direction[axis] * distance for axis in range(3)]
+		cameras.append({"position": position, "angles": camera["angles"], "fov": camera["fov"]})
+	return cameras
 
 
 def prepare_tab(viewer, tab, spec):
 	"""The tab in front gets the chrome fix, its scene time, drawing kept on, textures streamed in, tools hidden and the exposure fixed."""
-	first = tab_cameras(spec)[0]
-	differs = "files" in spec
-	viewer.eval(snippet("hero_chrome.cs", THEME=viewer.theme, DIFFERS=str(differs).lower()), ui=True, tab=tab)
+	viewer.eval(snippet("hero_chrome.cs"), ui=True, tab=tab)
 	viewer.call("pause", paused=False)
-	viewer.call("camera", tab=tab, **first)
-	viewer.call("step", tab=tab, seconds=spec.get("scene_seconds", 1.0))
+	viewer.call("camera", tab=tab, **spec["camera"])
+	viewer.call("step", tab=tab, seconds=1.0)
 	viewer.call("pause")
 	keep_drawing(viewer, tab, True)
 	viewer.eval(snippet("texture_streaming.cs"), tab=tab)
-	beats = spec.get("beats", [])
-	if any("clip_brushes" in beat for beat in beats):
-		show_clip_brushes(viewer, tab, True)
-		settle(viewer)
-	show_clip_brushes(viewer, tab, False)
+	for beat in spec.get("beats", []):
+		if "tool_brushes" in beat:
+			show_tool_brushes(viewer, tab, beat["tool_brushes"])
+			settle(viewer)
+	show_tool_brushes(viewer, tab, [])
 	if "exposure" in spec:
 		viewer.eval(f"Renderer.Postprocess.CustomExposure = {spec['exposure'][viewer.theme]}f; return 0;", tab=tab)
 	else:
 		lock_exposure(viewer, tab)
 	settle(viewer)
+
+
+def draw_camera_path(viewer, tab, cameras, previous):
+	"""Draws every tenth camera of the path and the last one, so texture streaming has measured the textures the path shows."""
+	for camera in cameras[::10] + [cameras[-1]]:
+		viewer.call("camera", tab=tab, **camera)
+		previous = capture_moved(viewer, previous)
+
+
+def whole_textures(viewer, tab, on):
+	"""Makes the streamed textures the tab has drawn hold their whole mip chains, or returns them to demand streaming."""
+	viewer.eval(snippet("whole_textures.cs", ON=str(on).lower()), tab=tab)
+
+
+def check_video_memory(viewer, tab, name):
+	"""Fails if texture streaming of the tab ran short of video memory, because its textures then lose detail."""
+	if viewer.eval(snippet("low_video_memory.cs"), tab=tab):
+		raise KitError(f"The tab {name} ran short of video memory. Free video memory and record again.")
 
 
 def wait_for_switch(viewer, previous):
@@ -582,9 +610,20 @@ def wait_for_switch(viewer, previous):
 	raise KitError("The window did not show the selected tab.")
 
 
+def capture_moved(viewer, previous):
+	"""Captures the window until it differs from the previous frame, so the view of the moved camera has drawn."""
+	deadline = time.time() + 15
+	sample = previous[::4, ::4].astype(np.int16)
+	while time.time() < deadline:
+		frame = viewer.capture()[:1080]
+		if np.abs(frame[::4, ::4] - sample).mean() >= 0.1:
+			return frame
+	raise KitError("The window did not show the moved camera.")
+
+
 @recorder("tabs")
 def record_tabs(config, slot, shot, theme, out):
-	"""Several maps in tabs of one viewer window. Each tab's camera moves sideways over its frames, then the next tab is
+	"""Several maps in tabs of one viewer window. Each tab's camera slides over its frames, then the next tab is
 	selected, so the clip cuts from tab to tab."""
 	specs = shot["tabs"]
 	total = sum(spec["frames"] for spec in specs)
@@ -603,6 +642,7 @@ def record_tabs(config, slot, shot, theme, out):
 			current = ids[index]
 			select_tab(viewer, current)
 			prepare_tab(viewer, current, spec)
+			check_video_memory(viewer, current, spec["name"])
 		video = Encoder(out)
 		last = viewer.capture()[:1080]
 		for index, spec in enumerate(specs):
@@ -611,16 +651,21 @@ def record_tabs(config, slot, shot, theme, out):
 			select_tab(viewer, current)
 			keep_drawing(viewer, current, True)
 			cameras = tab_cameras(spec)
+			draw_camera_path(viewer, current, cameras, last)
+			whole_textures(viewer, current, True)
 			viewer.call("camera", tab=current, **cameras[0])
 			wait_for_switch(viewer, last)
 			beats = {}
 			for beat in spec.get("beats", []):
 				beats.setdefault(beat["frame"], []).append(beat)
 			for i, camera in enumerate(cameras):
-				run_actions(viewer, current, beats.get(i, []))
 				viewer.call("camera", tab=current, **camera)
-				last = viewer.capture()[:1080]
+				run_actions(viewer, current, beats.get(i, []))
+				viewer.call("step", tab=current, seconds=1 / FPS, timestep=1 / FPS)
+				last = capture_moved(viewer, last)
 				video.add(last)
+			check_video_memory(viewer, current, spec["name"])
+			whole_textures(viewer, current, False)
 		video.close()
 	finally:
 		viewer.close()

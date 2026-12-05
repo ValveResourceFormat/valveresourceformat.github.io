@@ -13,7 +13,6 @@ import {
 } from '../components/home/Features.tsx';
 import { HighlightMedia } from '../components/home/HighlightMedia.tsx';
 import { HomeMeta } from '../components/HomeMeta.tsx';
-import { InfoIcon } from '../components/InfoIcon.tsx';
 import { ReleaseNotice } from '../components/ReleaseNotice.tsx';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { Sprite } from '../components/Sprite.tsx';
@@ -168,18 +167,11 @@ export default function HomeRu({ version, downloadUrl }: HomeRuProps) {
 				<div className="hero-right">
 					<HighlightMedia
 						id="hero"
-						alt="Source 2 Viewer переключает режимы рендеринга и показывает служебные браши на Inferno"
+						alt="Source 2 Viewer показывает карты Counter-Strike 2, Deadlock и Half-Life: Alyx во вкладках"
 						width={1600}
 						className="hero-screenshot"
 						priority
 					/>
-					<div className="hero-screenshot-author">
-						<InfoIcon />{' '}
-						<a href="https://steamcommunity.com/workshop/filedetails/?id=3124567099">
-							Inferno Night
-						</a>{' '}
-						автор Angel, создано с помощью декомпиляции S2V
-					</div>
 				</div>
 				<a
 					className="hero-scroll"

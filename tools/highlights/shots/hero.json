@@ -5,41 +5,38 @@
 	"themes": ["light", "dark"],
 	"site": {
 		"size": [1600, 900],
-		"av1_crf": 46
+		"av1_crf": 49
 	},
 	"tabs": [
 		{
-			"name": "Inferno court",
+			"name": "Ancient B site",
 			"files": {
 				"light": {
 					"game": "cs2",
-					"package": "game/csgo/maps/de_inferno.vpk",
-					"entry": "maps/de_inferno.vmap_c"
+					"package": "game/csgo/maps/de_ancient.vpk",
+					"entry": "maps/de_ancient.vmap_c"
 				},
 				"dark": {
-					"workshop": "inferno_night",
-					"entry": "maps/de_inferno_night.vpk:maps/de_inferno_night.vmap_c"
+					"game": "cs2",
+					"package": "game/csgo/maps/de_ancient_night.vpk",
+					"entry": "maps/de_ancient_night.vmap_c"
 				}
 			},
 			"frames": 150,
 			"camera": {
-				"position": [2380, 180, 250],
-				"look_at": [1900, 520, 180],
+				"position": [1189.650391, 204.906906, 204.040695],
+				"angles": [0.879868, -140.74411, 0],
 				"fov": 90
 			},
-			"travel": 110,
+			"speed": 32,
 			"exposure": {
-				"light": 0.82,
-				"dark": 1.0935
+				"light": 1.27,
+				"dark": 1.0
 			},
 			"beats": [
 				{
-					"frame": 40,
-					"clip_brushes": true
-				},
-				{
-					"frame": 115,
-					"clip_brushes": false
+					"frame": 75,
+					"tool_brushes": ["Clip", "Trigger"]
 				}
 			]
 		},
@@ -52,27 +49,62 @@
 			},
 			"frames": 150,
 			"camera": {
-				"position": [-460, -3240, 1000],
-				"look_at": [0, 0, 200],
-				"fov": 70
+				"position": [-1341, -5900, 1130],
+				"angles": [-14, -90, 0],
+				"fov": 90
 			},
-			"travel": 320
+			"speed": 56,
+			"beats": [
+				{
+					"frame": 0,
+					"eval": "remove_entities.cs",
+					"with": {
+						"CLASSNAME": "citadel_zipline_path"
+					}
+				},
+				{
+					"frame": 75,
+					"eval": "select_entity.cs",
+					"with": {
+						"HAMMER_IDS": "1380417:2:171047,1380417:2:168872"
+					}
+				}
+			]
 		},
 		{
-			"name": "Half-Life: Alyx station street",
+			"name": "Half-Life: Alyx zoo",
 			"file": {
 				"game": "hlvr",
-				"package": "game/hlvr/maps/a3_station_street.vpk",
-				"entry": "maps/a3_station_street.vmap_c"
+				"package": "game/hlvr/maps/a4_c17_zoo.vpk",
+				"entry": "maps/a4_c17_zoo.vmap_c"
 			},
 			"frames": 150,
 			"camera": {
-				"position": [1800, -480, 340],
-				"look_at": [1017, -480, 174],
-				"fov": 80
+				"position": [6080, -2760, 50],
+				"angles": [2, 80, 0],
+				"fov": 90
 			},
-			"travel": 140,
-			"scene_seconds": 20
+			"speed": 40,
+			"exposure": {
+				"light": 5,
+				"dark": 5
+			},
+			"beats": [
+				{
+					"frame": 0,
+					"eval": "restart_animation.cs",
+					"with": {
+						"HAMMER_ID": "14:5:4"
+					}
+				},
+				{
+					"frame": 75,
+					"eval": "select_entity.cs",
+					"with": {
+						"HAMMER_IDS": "14:5:4"
+					}
+				}
+			]
 		}
 	]
 }

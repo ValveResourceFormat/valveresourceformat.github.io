@@ -344,30 +344,12 @@ a {
 				0 0 80px var(--color-hero-glow-far);
 		}
 
-		.hero-screenshot-author {
-			margin-left: auto;
-			margin-right: 6px;
-			font-size: 14px;
-			color: var(--color-text-muted);
-
-			svg {
-				vertical-align: text-bottom;
-				margin-right: 2px;
-			}
-
-			a {
-				color: inherit;
-			}
-		}
-
-		.hero-screenshot,
-		.hero-screenshot-author {
+		.hero-screenshot {
 			transition: opacity 200ms var(--ease-out);
 		}
 
 		&:has(.thank-you-banner.visible) {
-			.hero-screenshot,
-			.hero-screenshot-author {
+			.hero-screenshot {
 				opacity: 0;
 				pointer-events: none;
 			}
@@ -1538,21 +1520,6 @@ a {
 @keyframes shader-scroll {
 	to {
 		translate: 0 calc(100cqh - 100%);
-	}
-}
-
-/* The hero credit names the dark take's map; its space stays so the theme switch does not shift the page */
-.hero-screenshot-author {
-	visibility: hidden;
-}
-
-:root[data-theme="dark"] .hero-screenshot-author {
-	visibility: visible;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme]) .hero-screenshot-author {
-		visibility: visible;
 	}
 }
 

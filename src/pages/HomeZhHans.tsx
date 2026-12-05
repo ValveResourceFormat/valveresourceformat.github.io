@@ -13,7 +13,6 @@ import {
 } from '../components/home/Features.tsx';
 import { HighlightMedia } from '../components/home/HighlightMedia.tsx';
 import { HomeMeta } from '../components/HomeMeta.tsx';
-import { InfoIcon } from '../components/InfoIcon.tsx';
 import { ReleaseNotice } from '../components/ReleaseNotice.tsx';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { Sprite } from '../components/Sprite.tsx';
@@ -165,18 +164,11 @@ export default function HomeZhHans({ version, downloadUrl }: HomeZhHansProps) {
 				<div className="hero-right">
 					<HighlightMedia
 						id="hero"
-						alt="Source 2 Viewer 在 Inferno 上切换渲染模式并显示工具画刷"
+						alt="Source 2 Viewer 在标签页中显示 Counter-Strike 2、Deadlock 和 Half-Life: Alyx 的地图"
 						width={1600}
 						className="hero-screenshot"
 						priority
 					/>
-					<div className="hero-screenshot-author">
-						<InfoIcon />{' '}
-						<a href="https://steamcommunity.com/workshop/filedetails/?id=3124567099">
-							Inferno Night
-						</a>{' '}
-						作者 Angel，使用 S2V 反编译创建
-					</div>
 				</div>
 				<a className="hero-scroll" href="#features" aria-label="向下滚动">
 					<Chevron />

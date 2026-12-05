@@ -7,7 +7,6 @@ import { GameIcons } from '../GameIcons.tsx';
 import { ReleaseNotice } from '../ReleaseNotice.tsx';
 import { CliDownloads } from './CliDownloads.tsx';
 import { ThankYouBanner } from './ThankYouBanner.tsx';
-import { InfoIcon } from '../InfoIcon.tsx';
 
 /** Shows the winget command row in the download list. */
 const WINGET_PUBLISHED = false;
@@ -100,19 +99,12 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 			<div className="hero-right">
 				<HighlightMedia
 					id="hero"
-					alt="Source 2 Viewer switching between Counter-Strike 2, Deadlock and Half-Life: Alyx maps in tabs, with clip brushes shown on Inferno"
+					alt="Source 2 Viewer showing Counter-Strike 2, Deadlock and Half-Life: Alyx maps in tabs"
 					width={1600}
 					className="hero-screenshot"
 					priority
 				/>
 				<ThankYouBanner />
-				<div className="hero-screenshot-author">
-					<InfoIcon />{' '}
-					<a href="https://steamcommunity.com/workshop/filedetails/?id=3124567099">
-						Inferno Night
-					</a>
-					, created by decompiling with S2V
-				</div>
 			</div>
 			<a className="hero-scroll" href="#features" aria-label="Scroll down">
 				<Chevron />

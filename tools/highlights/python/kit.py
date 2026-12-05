@@ -58,13 +58,9 @@ class Config:
 
 	def link(self, spec):
 		"""An open_file path: the package itself, or vpk:<package>:<entry> for a file inside it."""
-		if "workshop" in spec:
-			w = SHOTS["workshop"][spec["workshop"]]
-			package = self.steam / "steamapps" / "workshop" / "content" / str(w["appid"]) / str(w["id"]) / w["file"]
-		else:
-			package = self.game_root(spec["game"]) / spec["package"]
+		package = self.game_root(spec["game"]) / spec["package"]
 		if not package.exists():
-			raise KitError(f"{package} does not exist. Pass --steam-library or --game {spec.get('game', '')}=<game folder>.")
+			raise KitError(f"{package} does not exist. Pass --steam-library or --game {spec['game']}=<game folder>.")
 		package = package.as_posix()
 		return f"vpk:{package}:{spec['entry']}" if "entry" in spec else package
 

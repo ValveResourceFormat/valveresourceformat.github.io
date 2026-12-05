@@ -1,5 +1,6 @@
 import { REPO_URL } from '../../../build/site.ts';
 import { CodeSample } from './CodeSample.tsx';
+import { TerminalSample } from './TerminalSample.tsx';
 
 export function Libraries() {
 	return (
@@ -67,15 +68,7 @@ export function Libraries() {
 							</a>
 						</div>
 					</div>
-					<div className="spotlight-media">
-						<img
-							src="/static/screen_cli.png"
-							width="820"
-							height="520"
-							alt="Screenshot of the command line interface showing DATA block for an audio file"
-							loading="lazy"
-						/>
-					</div>
+					<TerminalSample />
 				</div>
 				<div className="spotlight">
 					<div>

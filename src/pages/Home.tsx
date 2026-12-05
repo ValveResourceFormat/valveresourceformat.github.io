@@ -48,10 +48,10 @@ function softwareJsonLd(version: string, releaseDate: string) {
 	"downloadUrl": "${REPO_URL}/releases",
 	"releaseNotes": "${SITE_URL}release/${version}/",
 	"screenshot": [
-		"${SITE_URL}static/screen_map.png",
-		"${SITE_URL}static/screen_package.png",
-		"${SITE_URL}static/screen_texture.png",
-		"${SITE_URL}static/screen_cli.png"
+		"${SITE_URL}static/highlights/maps.webp",
+		"${SITE_URL}static/highlights/particles.webp",
+		"${SITE_URL}static/highlights/debug.webp",
+		"${SITE_URL}static/highlights/textures.webp"
 	],
 	"image": "${SITE_URL}static/preview.jpg",
 	"license": "${REPO_URL}/blob/master/LICENSE",
@@ -97,21 +97,27 @@ const DISCORD_EMBED = `{
 				"items": [
 					{
 						"media": {
-							"url": "${SITE_URL}static/screen_map.png"
+							"url": "${SITE_URL}static/highlights/maps.webp"
 						},
-						"description": "Screenshot of the 3D renderer displaying a Counter-Strike 2 player model on a grid"
+						"description": "A subway train crossing the canal bridge on Overpass after a relay starts it"
 					},
 					{
 						"media": {
-							"url": "${SITE_URL}static/screen_package.png"
+							"url": "${SITE_URL}static/highlights/particles.webp"
 						},
-						"description": "Screenshot showing the VPK package explorer interface with a file tree and a list view"
+						"description": "The C4 explosion particle system playing on Dust II"
 					},
 					{
 						"media": {
-							"url": "${SITE_URL}static/screen_texture.png"
+							"url": "${SITE_URL}static/highlights/debug.webp"
 						},
-						"description": "Screenshot of the animation graph viewer showing nodes"
+						"description": "Dust II drawn in a debug render mode"
+					},
+					{
+						"media": {
+							"url": "${SITE_URL}static/highlights/textures.webp"
+						},
+						"description": "The Hyper Beast weapon finish from Counter-Strike 2 open in the texture viewer"
 					}
 				]
 			},

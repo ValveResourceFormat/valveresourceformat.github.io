@@ -1,3 +1,4 @@
+import { HighlightMedia } from './HighlightMedia.tsx';
 import type { CliSystem } from '../../../build/github-content.ts';
 import { Chevron } from '../Chevron.tsx';
 import { HeroTitle } from '../HeroTitle.tsx';
@@ -97,19 +98,20 @@ export function Hero({ version, downloadUrl, cliDownloads }: HeroProps) {
 				</div>
 			</div>
 			<div className="hero-right">
-				<img
-					src="/static/screen_hero.webp"
-					fetchPriority="high"
-					alt="Screenshot of Source 2 Viewer displaying a 3D rendered map of Inferno Night with detailed lighting and textures"
+				<HighlightMedia
+					id="hero"
+					alt="Source 2 Viewer switching between Counter-Strike 2, Deadlock and Half-Life: Alyx maps in tabs, with clip brushes shown on Inferno"
+					width={1600}
 					className="hero-screenshot"
+					priority
 				/>
 				<ThankYouBanner />
 				<div className="hero-screenshot-author">
 					<InfoIcon />{' '}
 					<a href="https://steamcommunity.com/workshop/filedetails/?id=3124567099">
 						Inferno Night
-					</a>{' '}
-					by Angel, created by decompiling with S2V
+					</a>
+					, created by decompiling with S2V
 				</div>
 			</div>
 			<a className="hero-scroll" href="#features" aria-label="Scroll down">

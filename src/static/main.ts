@@ -1,4 +1,5 @@
 import { ShuffleContributors } from './contributors.ts';
+import { InitMediaModal, PlayVideosOnScreen } from './media.ts';
 import { InitSkybox } from './skybox.ts';
 
 const LAST_VERSION_KEY = 's2v-last-version';
@@ -59,3 +60,9 @@ InitCopyCommand();
 ShuffleContributors('#js-contributors');
 
 InitSkybox();
+
+const HIGHLIGHT_VIDEOS = '.hl-take > video';
+
+PlayVideosOnScreen(HIGHLIGHT_VIDEOS);
+
+InitMediaModal(HIGHLIGHT_VIDEOS);

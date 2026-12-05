@@ -250,9 +250,10 @@ a {
 	color: var(--color-text);
 }
 
-/* Small filled link in a row of links */
+/* Small filled link or disclosure toggle */
 .cli-system a,
-.library-links a {
+.library-links a,
+.feature-list summary {
 	padding: 0.25rem 0.625rem;
 	background: var(--color-panel);
 	border-radius: var(--radius);
@@ -341,7 +342,6 @@ a {
 		.hero-screenshot {
 			width: 100%;
 			max-width: 1100px;
-			aspect-ratio: 1100 / 700;
 			border-radius: 10px;
 			outline: 2px solid var(--color-hero-outline);
 			box-shadow:
@@ -788,16 +788,12 @@ a {
 	}
 }
 
-.spotlight-media img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: var(--radius-lg);
-	outline: 1px solid var(--color-border-strong);
-}
-
 .feature-outline.libraries {
 	.spotlights {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--tile-gap);
+
 		@media (max-width: 1100px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -809,20 +805,68 @@ a {
 		grid-row: span 2;
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
+		gap: var(--tile-pad);
+		padding: var(--tile-pad) 0 0 var(--tile-pad);
+		overflow: hidden;
+		background: var(--color-panel);
+		border-radius: var(--tile-radius);
+	}
+
+	.lead {
+		padding-right: var(--tile-pad);
+	}
+
+	/* Terminal and code panels run to the right and bottom edges of the tile */
+	.terminal-sample,
+	.code-sample {
+		background: var(--color-code-bg);
+		border-radius: var(--radius-lg) 0 0 0;
+		outline: 1px solid var(--color-border-strong);
+	}
+
+	.terminal-sample {
+		margin: 0;
+
+		/* Window buttons on the left, title in the middle */
+		.terminal-bar {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+			align-items: center;
+			padding: 0.625rem 1rem;
+			border-bottom: 1px solid var(--color-border-strong);
+		}
+
+		/* Three window buttons drawn as one dotted line */
+		.terminal-dots {
+			width: 4.125rem;
+			height: 0.625rem;
+			background: radial-gradient(
+					circle closest-side,
+					var(--color-border-strong) 98%,
+					transparent
+				)
+				0 0 / 1.375rem 100%;
+		}
+
+		.terminal-title {
+			font-size: 0.8125rem;
+			color: var(--color-text-muted);
+		}
+
+		pre {
+			padding: 1.25rem 0 1.25rem 1.5rem;
+		}
+	}
+
+	/* Shell prompt and command output, dimmer than the typed command */
+	.terminal-prompt,
+	.terminal-output {
+		color: var(--color-text-muted);
 	}
 
 	.library-icon {
 		display: block;
 		margin-bottom: 1rem;
-	}
-
-	.feature-card {
-		color: var(--color-text-secondary);
-
-		p {
-			margin: 0;
-			text-wrap: pretty;
-		}
 	}
 
 	.library-links {
@@ -832,15 +876,11 @@ a {
 		margin: 0.75rem 0;
 	}
 
-	/* Code block that runs to the right and bottom edges of the tile */
 	.code-sample {
 		padding: 1.25rem 0 1.25rem 1.5rem;
-		background: var(--color-code-bg);
-		border-radius: var(--radius-lg) 0 0 0;
-		outline: 1px solid var(--color-border-strong);
 	}
 
-	/* Taller than the 520px terminal screenshot, the code leaves a gap under it */
+	/* Monospace text of the code sample and the terminal */
 	.hljs {
 		margin: 0;
 		font-family: var(--font-mono);
@@ -854,53 +894,27 @@ a {
 			font: inherit;
 		}
 
-		.hljs-comment {
-			color: var(--color-text-muted);
-		}
-
-		.hljs-built_in {
-			color: var(--color-code-builtin);
-		}
-
 		a.hljs-built_in {
 			text-decoration: underline;
-		}
-
-		.hljs-string {
-			color: var(--color-code-string);
-		}
-
-		.hljs-keyword {
-			color: var(--color-accent);
 		}
 	}
 }
 
-.screenshots {
-	max-width: calc(820px * 3);
-	margin-top: 7rem;
-	margin-bottom: 7rem;
-	display: flex;
-	gap: 1rem;
-	justify-content: center;
-	align-items: end;
-	flex-wrap: wrap;
+/* Code token colours */
+.hljs-comment {
+	color: var(--color-text-muted);
+}
 
-	img {
-		width: 100%;
-		max-width: 820px;
-		border-radius: 10px;
-		aspect-ratio: 820 / 520;
-		outline: 1px solid var(--color-media-outline);
-	}
+.hljs-built_in {
+	color: var(--color-code-builtin);
+}
 
-	@media (max-width: 1100px) {
-		margin-top: 1rem;
-	}
+.hljs-string {
+	color: var(--color-code-string);
+}
 
-	@media (max-width: 840px) {
-		flex-direction: column;
-	}
+.hljs-keyword {
+	color: var(--color-accent);
 }
 
 #contributors {
@@ -1269,6 +1283,9 @@ a {
 }
 
 .feature-outline {
+	--tile-radius: 28px;
+	--tile-gap: 12px;
+	--tile-pad: clamp(1.5rem, 3vw, 2.75rem);
 	padding-block: var(--section-space);
 
 	> h2 {
@@ -1286,15 +1303,21 @@ a {
 
 	.feature-card {
 		padding: 1.5rem;
+		color: var(--color-text-secondary);
 		background: var(--color-panel);
-		border-radius: 20px;
+		border-radius: var(--tile-radius);
+
+		p {
+			margin: 0;
+			text-wrap: pretty;
+		}
 	}
 
 	.feature-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 6px;
-		margin-top: 6px;
+		gap: var(--tile-gap);
+		margin-top: var(--tile-gap);
 
 		@media (max-width: 900px) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1305,80 +1328,71 @@ a {
 		}
 	}
 
-	.spotlights {
+	.feature-tiles {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 6px;
+		gap: var(--tile-gap);
 
-		@media (max-width: 900px) {
+		@media (max-width: 700px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	/* Tile whose screenshot runs off the right and bottom edges */
-	.spotlight {
-		--spotlight-pad: clamp(1.5rem, 3vw, 2.75rem);
+	/* Tile with a lead above its media */
+	.feature-tile {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spotlight-pad);
-		padding: var(--spotlight-pad) 0 0 var(--spotlight-pad);
-		overflow: hidden;
+		gap: var(--tile-pad);
+		padding: var(--tile-pad);
 		background: var(--color-panel);
-		border-radius: 20px;
+		border-radius: var(--tile-radius);
 
-		.lead {
-			max-width: 24em;
-			margin: 0;
-			padding-right: var(--spotlight-pad);
-			font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-			line-height: 1.3;
-			text-wrap: pretty;
+		/* Highlight frame at the bottom of the tile */
+		.feature-media {
+			margin-top: auto;
+			border-radius: var(--radius-lg);
+		}
+	}
 
-			span {
-				font-weight: 500;
-				color: var(--color-text-muted);
+	/* Collapsed list of every feature under the tiles */
+	.feature-list {
+		margin-top: 2rem;
+
+		summary {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+			width: fit-content;
+			margin: 0 auto;
+			cursor: pointer;
+			list-style: none;
+
+			.chevron {
+				width: 1rem;
+				height: 1rem;
 			}
 		}
 
-		/* The screenshot is never drawn wider than its 820px source */
-		.spotlight-media {
-			margin-bottom: -10%;
-
-			img {
-				width: min(820px, 118%);
-				max-width: none;
-				border-radius: var(--radius-lg) 0 0 0;
-				box-shadow: 0 30px 80px -20px var(--color-shadow);
-			}
+		&[open] .chevron {
+			rotate: 180deg;
 		}
 
-		@media (min-width: 901px) {
-			.spotlight-media {
-				margin-bottom: -70px;
-			}
-
-			.spotlight-media img {
-				width: 820px;
-			}
+		.feature-grid {
+			margin-top: 1rem;
 		}
+	}
 
-		&.spotlight-wide {
-			grid-column: 1 / -1;
+	/* Bold title that runs into a muted sentence */
+	.lead {
+		max-width: 24em;
+		margin: 0;
+		font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+		line-height: 1.3;
+		text-wrap: pretty;
 
-			@media (min-width: 901px) {
-				flex-direction: row;
-
-				.lead {
-					flex: 1;
-					align-self: center;
-					padding: 0 0 var(--spotlight-pad);
-				}
-
-				.spotlight-media {
-					flex: 0 0 min(740px, 64%);
-					min-width: 0;
-				}
-			}
+		span {
+			font-weight: 500;
+			color: var(--color-text-muted);
 		}
 	}
 
@@ -1401,5 +1415,173 @@ a {
 		.feature-card {
 			padding: 1rem;
 		}
+	}
+}
+
+::view-transition-group(media-modal),
+::view-transition-old(media-modal),
+::view-transition-new(media-modal) {
+	animation-duration: 350ms;
+	animation-timing-function: var(--ease-out);
+}
+
+/* Media modal (images and videos), opened and closed by a view transition */
+.media-modal {
+	border: none;
+	background: transparent;
+	max-width: none;
+	max-height: none;
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+
+	&[open] {
+		display: flex;
+	}
+
+	&::backdrop {
+		background: light-dark(rgb(248 249 251 / 92%), rgb(0 0 0 / 92%));
+		backdrop-filter: blur(4px);
+	}
+
+	/* Auto sizes keep the aspect ratio from the width and height attributes */
+	> :is(img, video) {
+		width: auto;
+		height: auto;
+		max-width: 90vw;
+		max-height: 90vh;
+		border-radius: var(--radius);
+		box-shadow: 0 20px 60px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 50%));
+	}
+
+	.media-modal-close {
+		position: fixed;
+		top: 1.5rem;
+		right: 1.5rem;
+		background: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
+		border: none;
+		color: var(--color-text);
+		font-size: 2rem;
+		line-height: 1;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		cursor: pointer;
+		transition: background 0.2s ease;
+		z-index: 1;
+
+		&:hover {
+			background: light-dark(rgb(0 0 0 / 16%), rgb(255 255 255 / 20%));
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: 1rem;
+
+		> :is(img, video) {
+			max-height: 80vh;
+		}
+
+		.media-modal-close {
+			top: 1rem;
+			right: 1rem;
+			width: 40px;
+			height: 40px;
+			font-size: 1.5rem;
+		}
+	}
+}
+
+/* Highlight media in a 16:9 frame; each take keeps its poster under its video */
+.hl-frame {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--color-panel);
+}
+
+.hl-take {
+	position: absolute;
+	inset: 0;
+
+	> :is(img, video) {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	> video {
+		cursor: zoom-in;
+	}
+}
+
+/* Shader source in a highlight frame, scrolled to its last line and back */
+.shader-source {
+	container-type: size;
+	margin: 0;
+	background: var(--color-code-bg);
+
+	pre {
+		position: absolute;
+		inset: 0 0 auto;
+		margin: 0;
+		padding: 3cqw 4cqw;
+		font-family: var(--font-mono);
+		font-size: clamp(9px, 1.9cqw, 16px);
+		line-height: 1.5;
+		tab-size: 4;
+		color: var(--color-code-text);
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation: shader-scroll 4s ease-in-out infinite alternate;
+		}
+	}
+
+	code {
+		font: inherit;
+	}
+}
+
+@keyframes shader-scroll {
+	to {
+		translate: 0 calc(100cqh - 100%);
+	}
+}
+
+/* The hero credit names the dark take's map; its space stays so the theme switch does not shift the page */
+.hero-screenshot-author {
+	visibility: hidden;
+}
+
+:root[data-theme="dark"] .hero-screenshot-author {
+	visibility: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .hero-screenshot-author {
+		visibility: visible;
+	}
+}
+
+/* Images made for one colour scheme */
+:root[data-theme="dark"] .only-light,
+:root[data-theme="light"] .only-dark {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .only-light {
+		display: none;
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]) .only-dark {
+		display: none;
 	}
 }

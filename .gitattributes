@@ -1,1 +1,10 @@
 * text=auto
+
+*.gif binary
+*.ico binary
+*.jpg binary
+*.mp4 binary
+*.png binary
+*.ttf binary
+*.webp binary
+*.woff2 binary

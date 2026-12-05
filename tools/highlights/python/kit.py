@@ -447,16 +447,22 @@ def encode_take(take, site, name, settings):
 	"""Encodes one take to <name>.mp4 and <name>.webp at the site size."""
 	w, h = settings["size"]
 
-	def scaled(pixel_format):
-		graph = f"[0]scale={w}:{h}:flags=lanczos,format={pixel_format}[v]"
+	def scaled(scale_options, pixel_format):
+		graph = f"[0]scale={w}:{h}:flags=lanczos{scale_options},format={pixel_format}[v]"
 		return ["ffmpeg", "-v", "error", "-y", "-i", str(take), "-filter_complex", graph, "-map", "[v]", "-an"]
 
-	av1_format = "yuv420p10le" if settings["av1_bit_depth"] == 10 else "yuv420p"
-	av1 = [*scaled(av1_format), "-c:v", "libsvtav1", "-crf", str(settings["av1_crf"]), "-preset", "4", "-g", "150"]
+	# The takes are BT.601 without a tag. Browsers read an untagged HD video as BT.709, so the video is converted and tagged.
+	# Without accurate_rnd and full_chroma_int the conversion tints neutral greys.
+	to_bt709 = "+accurate_rnd+full_chroma_int:in_color_matrix=bt601:out_color_matrix=bt709"
+	# Screen content mode, then BT.709 primaries, sRGB transfer and BT.709 matrix.
+	params = "scm=1:color-primaries=1:transfer-characteristics=13:matrix-coefficients=1"
 	if "av1_film_grain" in settings:
-		av1 += ["-svtav1-params", f"film-grain={settings['av1_film_grain']}"]
+		params += f":film-grain={settings['av1_film_grain']}"
+	av1_format = "yuv420p10le" if settings["av1_bit_depth"] == 10 else "yuv420p"
+	av1 = [*scaled(to_bt709, av1_format), "-c:v", "libsvtav1", "-crf", str(settings["av1_crf"]), "-preset", "2", "-g", "150", "-svtav1-params", params]
 	subprocess.run([*av1, "-movflags", "+faststart", str(site / f"{name}.mp4")], check=True)
-	webp = [*scaled("yuv420p"), "-frames:v", "1", "-c:v", "libwebp", "-quality", str(settings["webp_quality"])]
+	# WebP stores BT.601, the matrix of the takes.
+	webp = [*scaled("", "yuv420p"), "-frames:v", "1", "-c:v", "libwebp", "-quality", str(settings["webp_quality"])]
 	subprocess.run([*webp, str(site / f"{name}.webp")], check=True)
 
 

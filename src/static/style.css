@@ -94,10 +94,7 @@
 	scrollbar-width: thin;
 	scrollbar-gutter: stable;
 	scrollbar-color: var(--color-scrollbar) var(--color-bg);
-
-	@media (prefers-reduced-motion: no-preference) {
-		scroll-behavior: smooth;
-	}
+	scroll-behavior: smooth;
 }
 
 :root[data-theme="light"] {
@@ -109,16 +106,14 @@
 }
 
 /* Switching the theme reveals the new scheme in a circle growing from the theme button */
-@media (prefers-reduced-motion: no-preference) {
-	:active-view-transition-type(theme)::view-transition-old(root),
-	:active-view-transition-type(theme)::view-transition-new(root) {
-		animation: none;
-		mix-blend-mode: normal;
-	}
+:active-view-transition-type(theme)::view-transition-old(root),
+:active-view-transition-type(theme)::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
 
-	:active-view-transition-type(theme)::view-transition-new(root) {
-		animation: theme-reveal 500ms ease-out;
-	}
+:active-view-transition-type(theme)::view-transition-new(root) {
+	animation: theme-reveal 500ms ease-out;
 }
 
 /* Colours under the reveal change at once instead of fading */
@@ -404,10 +399,6 @@ a {
 				opacity: 1;
 				translate: none;
 				pointer-events: auto;
-			}
-
-			@media (prefers-reduced-motion: reduce) {
-				translate: none;
 			}
 
 			h2 {
@@ -1536,10 +1527,7 @@ a {
 		line-height: 1.5;
 		tab-size: 4;
 		color: var(--color-code-text);
-
-		@media (prefers-reduced-motion: no-preference) {
-			animation: shader-scroll 4s ease-in-out infinite alternate;
-		}
+		animation: shader-scroll 4s ease-in-out infinite alternate;
 	}
 
 	code {

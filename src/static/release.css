@@ -84,10 +84,6 @@
 	&::backdrop {
 		background: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
 	}
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
-	}
 }
 
 .release-timeline {

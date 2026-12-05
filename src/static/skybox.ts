@@ -2,7 +2,6 @@ const SvgNamespace = 'http://www.w3.org/2000/svg';
 const SkyboxTileSize = 128;
 const SkyboxLineHeight = 13;
 const SkyboxWaveDelay = 60;
-const ReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const FlipTiming = {
 	duration: 700,
 	easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)',
@@ -187,10 +186,6 @@ function FlipSkyboxTile(
 
 	outgoing.element.style.transform = outgoingEnd;
 	incoming.element.style.transform = incomingEnd;
-
-	if (ReducedMotion.matches) {
-		return;
-	}
 
 	for (const animation of tile.element.getAnimations({ subtree: true })) {
 		animation.cancel();
@@ -459,7 +454,7 @@ function StartSkybox(skybox: HTMLElement, pattern: SVGPatternElement) {
 	new IntersectionObserver((entries) => {
 		clearInterval(flipTimer);
 
-		if (entries[0].isIntersecting && !ReducedMotion.matches) {
+		if (entries[0].isIntersecting) {
 			flipTimer = setInterval(FlipRandomCell, 2000);
 		}
 	}).observe(skybox);

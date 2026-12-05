@@ -12,10 +12,6 @@ let modalVideoWasPaused = false;
 // Videos play muted only while on screen, so a page with many videos does not
 // download them all at once.
 export function PlayVideosOnScreen(selector: string) {
-	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		return;
-	}
-
 	const observer = new IntersectionObserver(
 		(entries) => {
 			for (const entry of entries) {

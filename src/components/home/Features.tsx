@@ -22,7 +22,7 @@ const FEATURE_TILES: FeatureTileData[] = [
 		id: 'models',
 		title: 'Models & animation.',
 		text: 'Step through and slow down animations, and show skeletons, hitboxes, and physics shapes.',
-		alt: 'The Deadlock hero Mina running while the camera circles her',
+		alt: 'The Deadlock hero Mina running while the camera circles her, with her skeleton and then her hitboxes drawn over the model',
 	},
 	{
 		id: 'particles',

@@ -26,6 +26,7 @@
 	"site": {
 		"size": [1280, 720],
 		"av1_crf": 36,
+		"av1_bit_depth": 8,
 		"webp_quality": 82
 	}
 }

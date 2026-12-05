@@ -84,8 +84,8 @@ A `viewport` shot with a `world` block plays the map's entity logic, as the maps
 
 ## Site files
 
-`encode` writes `<slot>.mp4` (AV1) and `<slot>.webp` (first frame) for each slot. The default size is 1280x720. The hero is 1600x900 at a lower quality, because it is long and full of UI. The AV1 encode uses a keyframe interval of 150 frames. The `av1_film_grain` site setting, when present, adds AV1 film grain synthesis at that level.
+`encode` writes `<slot>.mp4` (AV1) and `<slot>.webp` (first frame) for each slot. The default size is 1280x720. The hero is 1600x900 at a lower quality, because it is long and full of UI. The AV1 encode uses a keyframe interval of 150 frames. The `av1_film_grain` site setting, when present, adds AV1 film grain synthesis at that level. `av1_bit_depth` 10 keeps a smooth background gradient from banding.
 
-A tile with two `themes` writes `<slot>-light.mp4` and `.webp` from the light take and `<slot>-dark.mp4` and `.webp` from the dark take. A tile with one theme ships that take alone as `<slot>.mp4` and `.webp`. A themed tile must also be listed in `THEMED_MEDIA` in `src/components/home/HighlightMedia.tsx`.
+A tile with two `themes` writes `<slot>-light.mp4` and `.webp` from the light take and `<slot>-dark.mp4` and `.webp` from the dark take. A tile with one theme ships the take of that theme alone as `<slot>.mp4` and `.webp`. A themed tile must also be listed in `THEMED_MEDIA` in `src/components/home/HighlightMedia.tsx`.
 
 To update the site, record the tile, run `encode <slot>`, and commit the three files in `src/static/highlights/`.

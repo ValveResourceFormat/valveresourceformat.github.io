@@ -1,14 +1,7 @@
 const MEDIA_URL = '/static/highlights/';
 
 /** Media recorded once per colour scheme, as `<id>-light` and `<id>-dark`. */
-const THEMED_MEDIA = new Set([
-	'hero',
-	'models',
-	'vpk',
-	'decompile',
-	'blender',
-	'graphs',
-]);
+const THEMED_MEDIA = new Set(['hero', 'vpk', 'decompile', 'blender', 'graphs']);
 
 interface HighlightTakeProps {
 	/** Root-absolute URL of the media files, without the extension. */

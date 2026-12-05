@@ -1,15 +1,17 @@
 {
 	"kind": "viewport",
-	"title": "Mina running, 360 orbit",
+	"title": "Mina running in place, 360 orbit with skeleton and hitboxes",
 	"file": {
 		"game": "deadlock",
 		"package": "game/citadel/pak01_dir.vpk",
 		"entry": "models/heroes_wip/vampirebat/vampirebat.vmdl_c"
 	},
-	"frames": 192,
-	"themes": ["light", "dark"],
+	"frames": 240,
+	"themes": ["dark"],
 	"site": {
-		"av1_film_grain": 10
+		"av1_bit_depth": 10,
+		"av1_film_grain": 10,
+		"webp_quality": 97
 	},
 	"controls": [
 		{
@@ -18,15 +20,11 @@
 		},
 		{
 			"name": "Animation",
-			"value": "hero.vnmgraph+vampirebat"
+			"value": "vampirebat_weapon_run_n"
 		},
 		{
-			"name": "movement_type",
-			"value": "running"
-		},
-		{
-			"name": "forward_speed",
-			"value": 300
+			"name": "Show Root Motion",
+			"value": false
 		},
 		{
 			"name": "Show Grid",
@@ -40,9 +38,7 @@
 		"angle": 53.9,
 		"height": 62,
 		"fov": 34,
-		"turns": 1,
-		"track_speed": 166.8854,
-		"track_from": 1.0
+		"turns": 1
 	},
 	"setup": [
 		{
@@ -50,6 +46,30 @@
 		},
 		{
 			"step": 1.0
+		}
+	],
+	"beats": [
+		{
+			"frame": 80,
+			"controls": [
+				{
+					"name": "Show skeleton",
+					"value": true
+				}
+			]
+		},
+		{
+			"frame": 160,
+			"controls": [
+				{
+					"name": "Show skeleton",
+					"value": false
+				},
+				{
+					"name": "Hitbox Set",
+					"value": "default"
+				}
+			]
 		}
 	]
 }

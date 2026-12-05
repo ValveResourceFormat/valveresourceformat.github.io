@@ -431,28 +431,33 @@ def compare(a, b):
 
 
 def site_encode(slot, shot, takes, site):
-	"""Writes <slot>.mp4 (AV1) and <slot>.webp (first frame) from the light take. A themed shot
-	writes <slot>-light.* and <slot>-dark.* from the light and dark takes."""
+	"""Writes <slot>.mp4 (AV1) and <slot>.webp (first frame) from the take of the shot's one theme.
+	A themed shot writes <slot>-light.* and <slot>-dark.* from the light and dark takes."""
 	settings = dict(SHOTS["site"], **shot.get("site", {}))
 	site.mkdir(parents=True, exist_ok=True)
-	themed = len(shot["themes"]) > 1
-	if themed:
-		for theme in ("light", "dark"):
+	themes = shot["themes"]
+	if len(themes) > 1:
+		for theme in themes:
 			encode_take(takes / f"{slot}-{theme}.mp4", site, f"{slot}-{theme}", settings)
 	else:
-		encode_take(takes / f"{slot}-light.mp4", site, slot, settings)
+		encode_take(takes / f"{slot}-{themes[0]}.mp4", site, slot, settings)
 
 
 def encode_take(take, site, name, settings):
 	"""Encodes one take to <name>.mp4 and <name>.webp at the site size."""
 	w, h = settings["size"]
-	graph = f"[0]scale={w}:{h}:flags=lanczos,format=yuv420p[v]"
-	common = ["ffmpeg", "-v", "error", "-y", "-i", str(take), "-filter_complex", graph, "-map", "[v]", "-an"]
-	av1 = [*common, "-c:v", "libsvtav1", "-crf", str(settings["av1_crf"]), "-preset", "4", "-g", "150"]
+
+	def scaled(pixel_format):
+		graph = f"[0]scale={w}:{h}:flags=lanczos,format={pixel_format}[v]"
+		return ["ffmpeg", "-v", "error", "-y", "-i", str(take), "-filter_complex", graph, "-map", "[v]", "-an"]
+
+	av1_format = "yuv420p10le" if settings["av1_bit_depth"] == 10 else "yuv420p"
+	av1 = [*scaled(av1_format), "-c:v", "libsvtav1", "-crf", str(settings["av1_crf"]), "-preset", "4", "-g", "150"]
 	if "av1_film_grain" in settings:
 		av1 += ["-svtav1-params", f"film-grain={settings['av1_film_grain']}"]
 	subprocess.run([*av1, "-movflags", "+faststart", str(site / f"{name}.mp4")], check=True)
-	subprocess.run([*common, "-frames:v", "1", "-c:v", "libwebp", "-quality", str(settings["webp_quality"]), str(site / f"{name}.webp")], check=True)
+	webp = [*scaled("yuv420p"), "-frames:v", "1", "-c:v", "libwebp", "-quality", str(settings["webp_quality"])]
+	subprocess.run([*webp, str(site / f"{name}.webp")], check=True)
 
 
 def cos01(i, n):

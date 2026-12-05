@@ -1,0 +1,46 @@
+{
+	"kind": "viewport",
+	"title": "Counter-Strike 2: the Overpass subway crosses the canal bridge (entity I/O)",
+	"file": {
+		"game": "cs2",
+		"package": "game/csgo/maps/de_overpass.vpk",
+		"entry": "maps/de_overpass.vmap_c"
+	},
+	"frames": 240,
+	"themes": ["light"],
+	"controls": [
+		{
+			"name": "Show Tools",
+			"value": false
+		}
+	],
+	"camera": {
+		"path": "dolly",
+		"position": [-150, -1900, 520],
+		"look_at": [-700, -1100, 330],
+		"fov": 70,
+		"amplitude": 30,
+		"phase": 1.2,
+		"from_start": true
+	},
+	"setup": [
+		{
+			"camera": "first"
+		}
+	],
+	"world": {
+		"inputs": [
+			{
+				"targetname": "trainpredictable\\.relay$",
+				"input": "Trigger"
+			}
+		],
+		"pre": 12.9,
+		"warm_frames": 30,
+		"check": {
+			"targetname": "subway\\.mover01$",
+			"axis": 0,
+			"sign": -1
+		}
+	}
+}

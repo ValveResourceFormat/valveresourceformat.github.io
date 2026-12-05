@@ -1,0 +1,34 @@
+{
+	"kind": "respawn",
+	"title": "C4 explosion on Dust II bombsite A",
+	"file": {
+		"game": "cs2",
+		"package": "game/csgo/maps/de_dust2.vpk",
+		"entry": "maps/de_dust2.vmap_c"
+	},
+	"frames": 240,
+	"themes": ["light"],
+	"controls": [
+		{
+			"name": "Show Tools",
+			"group": "Toolbar",
+			"value": false
+		}
+	],
+	"particle": {
+		"path": "particles/explosions_fx/explosion_c4_500.vpcf",
+		"position": [1112, 2480, 95.08],
+		"seed": 7,
+		"keep": 3
+	},
+	"preroll": 900,
+	"preroll_chunk": 6,
+	"crossfade": 30,
+	"camera": {
+		"position": [1613, 1862, 119],
+		"target": [1112, 2480, 520],
+		"yaw_amplitude": 2.5,
+		"height_amplitude": 25,
+		"fov": 72
+	}
+}

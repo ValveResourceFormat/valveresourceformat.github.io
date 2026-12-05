@@ -1,0 +1,16 @@
+{
+	"kind": "graph_pan",
+	"title": "AnimGraph 2 of the Patron",
+	"file": {
+		"game": "deadlock",
+		"package": "game/citadel/pak01_dir.vpk",
+		"entry": "animgraphs/animgraph2/npc_units/patrons/patron.vnmgraph_c"
+	},
+	"frames": 240,
+	"themes": ["light", "dark"],
+	"sub_tab": "AG2 ANIMATION GRAPH",
+	"warmup_frames": 400,
+	"from": [2000, 1250],
+	"to": [2750, 750],
+	"scale": 1.596
+}

@@ -1,0 +1,78 @@
+{
+	"kind": "tabs",
+	"title": "Three maps in tabs of one viewer",
+	"frames": 450,
+	"themes": ["light", "dark"],
+	"site": {
+		"size": [1600, 900],
+		"av1_crf": 46
+	},
+	"tabs": [
+		{
+			"name": "Inferno court",
+			"files": {
+				"light": {
+					"game": "cs2",
+					"package": "game/csgo/maps/de_inferno.vpk",
+					"entry": "maps/de_inferno.vmap_c"
+				},
+				"dark": {
+					"workshop": "inferno_night",
+					"entry": "maps/de_inferno_night.vpk:maps/de_inferno_night.vmap_c"
+				}
+			},
+			"frames": 150,
+			"camera": {
+				"position": [2380, 180, 250],
+				"look_at": [1900, 520, 180],
+				"fov": 90
+			},
+			"travel": 110,
+			"exposure": {
+				"light": 0.82,
+				"dark": 1.0935
+			},
+			"beats": [
+				{
+					"frame": 40,
+					"clip_brushes": true
+				},
+				{
+					"frame": 115,
+					"clip_brushes": false
+				}
+			]
+		},
+		{
+			"name": "Deadlock midtown",
+			"file": {
+				"game": "deadlock",
+				"package": "game/citadel/maps/dl_midtown.vpk",
+				"entry": "maps/dl_midtown.vmap_c"
+			},
+			"frames": 150,
+			"camera": {
+				"position": [-460, -3240, 1000],
+				"look_at": [0, 0, 200],
+				"fov": 70
+			},
+			"travel": 320
+		},
+		{
+			"name": "Half-Life: Alyx station street",
+			"file": {
+				"game": "hlvr",
+				"package": "game/hlvr/maps/a3_station_street.vpk",
+				"entry": "maps/a3_station_street.vmap_c"
+			},
+			"frames": 150,
+			"camera": {
+				"position": [1800, -480, 340],
+				"look_at": [1017, -480, 174],
+				"fov": 80
+			},
+			"travel": 140,
+			"scene_seconds": 20
+		}
+	]
+}

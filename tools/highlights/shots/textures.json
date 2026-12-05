@@ -1,0 +1,24 @@
+{
+	"kind": "texture",
+	"title": "Channel views on a weapon finish",
+	"file": {
+		"game": "cs2",
+		"package": "game/csgo/pak01_dir.vpk",
+		"entry": "materials/models/weapons/customization/paints/custom/workshop/fiveseven_hyperbeast_tga_e8e93cf7.vtex_c"
+	},
+	"frames": 240,
+	"themes": ["light"],
+	"states": [
+		"RGB (Opaque)",
+		"Red",
+		"RGB (Opaque)",
+		"Green",
+		"RGB (Opaque)",
+		"Blue"
+	],
+	"hold": 40,
+	"scale": 1.0,
+	"x": 1024,
+	"y_from": 560,
+	"y_to": 1480
+}

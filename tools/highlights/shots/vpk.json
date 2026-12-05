@@ -1,0 +1,11 @@
+{
+	"kind": "package_grid",
+	"title": "Thumbnail grid of item icons inside pak01_dir.vpk",
+	"file": {
+		"game": "deadlock",
+		"package": "game/citadel/pak01_dir.vpk"
+	},
+	"folder": "panorama/images/items/weapon",
+	"frames": 240,
+	"themes": ["light", "dark"]
+}

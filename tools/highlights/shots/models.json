@@ -1,0 +1,55 @@
+{
+	"kind": "viewport",
+	"title": "Mina running, 360 orbit",
+	"file": {
+		"game": "deadlock",
+		"package": "game/citadel/pak01_dir.vpk",
+		"entry": "models/heroes_wip/vampirebat/vampirebat.vmdl_c"
+	},
+	"frames": 192,
+	"themes": ["light", "dark"],
+	"site": {
+		"av1_film_grain": 10
+	},
+	"controls": [
+		{
+			"name": "Show Tools",
+			"value": false
+		},
+		{
+			"name": "Animation",
+			"value": "hero.vnmgraph+vampirebat"
+		},
+		{
+			"name": "movement_type",
+			"value": "running"
+		},
+		{
+			"name": "forward_speed",
+			"value": 300
+		},
+		{
+			"name": "Show Grid",
+			"value": false
+		}
+	],
+	"camera": {
+		"path": "orbit",
+		"look_at": [0, 2, 49],
+		"radius": 279.8,
+		"angle": 53.9,
+		"height": 62,
+		"fov": 34,
+		"turns": 1,
+		"track_speed": 166.8854,
+		"track_from": 1.0
+	},
+	"setup": [
+		{
+			"camera": "first"
+		},
+		{
+			"step": 1.0
+		}
+	]
+}

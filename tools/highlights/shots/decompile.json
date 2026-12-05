@@ -1,0 +1,77 @@
+{
+	"kind": "decompile_composite",
+	"title": "Combine grunt: body group switches as its .vmdl BodyGroupChoice highlights",
+	"file": {
+		"game": "hlvr",
+		"package": "game/hlvr/pak01_dir.vpk",
+		"entry": "models/characters/combine_grunt/combine_grunt.vmdl_c"
+	},
+	"frames": 270,
+	"themes": ["light", "dark"],
+	"model_width": 780,
+	"controls": [
+		{
+			"name": "Show Grid",
+			"value": false
+		},
+		{
+			"name": "Show Tools",
+			"value": false
+		},
+		{
+			"name": "Animation",
+			"value": "tenements_apartment_grunt_pre_idle"
+		}
+	],
+	"pose_time": 1.0,
+	"body_group": "DamageLevel",
+	"choices": [0, 1, 2],
+	"seconds_per_choice": 3.0,
+	"glide": 0.6,
+	"camera": {
+		"look_at": [0, 0, 55.5],
+		"distance": 88,
+		"fov": 36,
+		"yaw": 22,
+		"yaw_amplitude": 10,
+		"pitch": 8,
+		"pitch_amplitude": 2
+	},
+	"block": "name = \"DamageLevel\"",
+	"header": {
+		"title": "combine_grunt.vmdl",
+		"subtitle": "decompiled from combine_grunt.vmdl_c",
+		"game": "Half-Life: Alyx"
+	},
+	"fonts": {
+		"mono": "CascadiaMono.ttf",
+		"sans": "segoeui.ttf",
+		"sans_bold": "segoeuib.ttf"
+	},
+	"palette": {
+		"light": {
+			"panel": [255, 255, 255],
+			"fg": [36, 38, 44],
+			"dim": [130, 134, 142],
+			"key": [30, 90, 200],
+			"str": [30, 130, 60],
+			"num": [190, 100, 20],
+			"punct": [120, 124, 132],
+			"comment": [80, 130, 80],
+			"hl": [40, 110, 255, 46],
+			"hlbar": [40, 110, 255]
+		},
+		"dark": {
+			"panel": [32, 33, 37],
+			"fg": [214, 216, 222],
+			"dim": [118, 122, 132],
+			"key": [140, 190, 255],
+			"str": [152, 214, 140],
+			"num": [240, 180, 110],
+			"punct": [150, 154, 164],
+			"comment": [110, 160, 110],
+			"hl": [64, 120, 255, 72],
+			"hlbar": [92, 150, 255]
+		}
+	}
+}

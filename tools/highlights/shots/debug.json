@@ -1,0 +1,196 @@
+{
+	"kind": "viewport",
+	"title": "Render modes cycle on Dust II",
+	"file": {
+		"game": "cs2",
+		"package": "game/csgo/maps/de_dust2.vpk",
+		"entry": "maps/de_dust2.vmap_c"
+	},
+	"frames": 240,
+	"themes": ["light"],
+	"site": {
+		"av1_crf": 50
+	},
+	"controls": [
+		{
+			"name": "Show Tools",
+			"value": false
+		},
+		{
+			"name": "Render mode",
+			"value": "Default"
+		},
+		{
+			"name": "Light Probe Grid",
+			"value": "Off"
+		},
+		{
+			"name": "Light Probe Grid Surface",
+			"value": "Diffuse"
+		},
+		{
+			"name": "Collision",
+			"item": "Default",
+			"value": false
+		},
+		{
+			"name": "Opaque Collision",
+			"value": false
+		},
+		{
+			"name": "World Layers",
+			"item": "Visibility clusters",
+			"value": false
+		},
+		{
+			"name": "Debug Performance",
+			"value": "Off"
+		}
+	],
+	"camera": {
+		"path": "dolly",
+		"position": [521, -934, 284],
+		"look_at": [17, -334, 148],
+		"fov": 80,
+		"amplitude": 80,
+		"phase": -1.5708,
+		"from_start": true
+	},
+	"setup": [
+		{
+			"step": 0.1
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Cubemaps"
+				},
+				{
+					"name": "Cubemap Debug Colors",
+					"value": "Off"
+				},
+				{
+					"name": "Render mode",
+					"value": "Default"
+				}
+			]
+		},
+		{
+			"camera": "first"
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "LightmapCharts"
+				}
+			]
+		},
+		{
+			"step": 0.2
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Irradiance"
+				}
+			]
+		},
+		{
+			"step": 0.2
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Cubemaps"
+				}
+			]
+		},
+		{
+			"step": 0.2
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Normals"
+				}
+			]
+		},
+		{
+			"step": 0.2
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "QuadOverdraw"
+				}
+			]
+		},
+		{
+			"step": 0.2
+		},
+		{
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Default"
+				}
+			]
+		},
+		{
+			"step": 1.0
+		}
+	],
+	"beats": [
+		{
+			"frame": 40,
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "LightmapCharts"
+				}
+			]
+		},
+		{
+			"frame": 80,
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Irradiance"
+				}
+			]
+		},
+		{
+			"frame": 120,
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Cubemaps"
+				}
+			]
+		},
+		{
+			"frame": 160,
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "Normals"
+				}
+			]
+		},
+		{
+			"frame": 200,
+			"controls": [
+				{
+					"name": "Render mode",
+					"value": "QuadOverdraw"
+				}
+			]
+		}
+	]
+}

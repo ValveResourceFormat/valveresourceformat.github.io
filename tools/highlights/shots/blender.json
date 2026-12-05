@@ -1,0 +1,20 @@
+{
+	"kind": "blender",
+	"title": "Knife run cycle in Blender",
+	"file": {
+		"game": "cs2",
+		"package": "game/csgo/pak01_dir.vpk",
+		"entry": "agents/models/tm_professional/tm_professional_varf.vmdl_c"
+	},
+	"themes": ["light", "dark"],
+	"window": [1920, 1080],
+	"clip": "run_n_knife",
+	"repeats": 11,
+	"yaw": -50,
+	"yaw_amplitude": 15,
+	"pitch": 4,
+	"distance": 4.0,
+	"target": [0, 0, 0.95],
+	"frame_wait": 0.4,
+	"expand": 5
+}

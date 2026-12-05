@@ -1,0 +1,31 @@
+{
+	"fps": 30,
+	"games": {
+		"cs2": {
+			"folder": "Counter-Strike Global Offensive"
+		},
+		"deadlock": {
+			"folder": "Deadlock"
+		},
+		"hlvr": {
+			"folder": "Half-Life Alyx"
+		}
+	},
+	"workshop": {
+		"inferno_night": {
+			"appid": 730,
+			"id": 3124567099,
+			"file": "3124567099.vpk"
+		}
+	},
+	"take": {
+		"crf": 8,
+		"draft_crf": 18,
+		"preset": "veryfast"
+	},
+	"site": {
+		"size": [1280, 720],
+		"av1_crf": 36,
+		"webp_quality": 82
+	}
+}
